@@ -8,123 +8,10 @@
 .actions .btn,.actions .badge{padding:7px 10px;font-size:12px;white-space:nowrap}
 .card .num,.card b.big{font-variant-numeric:tabular-nums}
 .nav button{font-size:11px}
-</style>
-<style id="visual-v4">
-:root{--navy:#06182c;--navy2:#0a2340;--panel:#0d2744;--line:#2b4d70;--blue:#2784f5;--green:#35d48f;--red:#ff667a;--amber:#ffc34d}
-body{background:linear-gradient(180deg,#04101e 0,#07182a 45%,#061322 100%) fixed}.app{max-width:1080px}
-.hero{box-shadow:0 18px 45px #0003;background:linear-gradient(135deg,#0d2b4d,#07182b)}
-.card{box-shadow:0 10px 30px #0002;background:linear-gradient(180deg,#0d2744,#0a1d33)}
-.card.click:hover,.row.click:hover{border-color:#3d78ad}
-.visualHeroGrid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-top:12px}
-.visualBalance{background:linear-gradient(135deg,#0d3760,#0b2440);border:1px solid #35658e;border-radius:20px;padding:18px}
-.visualBalance .num{font-size:34px}.visualGauge{width:118px;height:118px;border-radius:50%;margin:auto;display:grid;place-items:center}
-.visualGauge>div{width:88px;height:88px;border-radius:50%;background:#0a2037;display:grid;place-content:center;text-align:center}.visualGauge b{font-size:24px}
-.visualKpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.visualKpis .card{border-top:3px solid #2784f5}
-.visualKpis .card:nth-child(1){border-top-color:#35d48f}.visualKpis .card:nth-child(2){border-top-color:#ff667a}.visualKpis .card:nth-child(3){border-top-color:#ffc34d}.visualKpis .card:nth-child(4){border-top-color:#63a8ff}
-.dashboardGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dashboardPanel{background:linear-gradient(180deg,#0c223a,#091a2d);border:1px solid #244866;border-radius:19px;padding:15px;min-width:0}
-.dashboardPanel h2{font-size:17px;margin:0 0 12px}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#9db2c8;margin-top:8px}.legend i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-inline-end:5px}
-.drillHint{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid #1c3c58;color:#78b7ff;font-size:11px}.drillHint:after{content:"›";font-size:18px}
-.adminDailyBanner{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#091d32;border:1px solid #244866;border-radius:18px;padding:13px 15px;margin:14px 0}
-.viewerStory{background:linear-gradient(135deg,#0b3153,#0a213a);border:1px solid #2d5f89;border-radius:18px;padding:15px;margin-top:12px}
-@media(max-width:700px){.visualHeroGrid,.dashboardGrid{grid-template-columns:1fr}.visualKpis{grid-template-columns:1fr 1fr}.visualBalance .num{font-size:29px}.dashboardPanel{padding:13px}}
-</style>
+</style></head><body><div class="app" id="app">
+<div class="top"><div class="brand"><b data-i="brand">300 לאפס</b><div class="muted" data-i="subtitle">מצב אמיתי • נתונים קיימים בלבד</div></div><div class="actions"><button class="btn" id="langBtn">🌐 HE</button><span class="badge" id="modeBadge">👁️ מצב צפייה</span><button class="btn guestOnly" id="adminBtn" data-i="adminLogin">🔐 כניסת מנהל</button><button class="btn adminOnly" id="logoutBtn" data-i="logout">יציאה</button></div></div>
 
-<style id="viewer-landing-v5">
-.journeyHero{position:relative;overflow:hidden;border:1px solid #315f86;border-radius:26px;padding:22px;margin:14px 0;background:radial-gradient(circle at 85% 15%,#164b75 0,transparent 34%),linear-gradient(135deg,#071827,#0b2946 58%,#0a1b2e)}
-.journeyHero:after{content:"";position:absolute;inset:auto -60px -90px auto;width:220px;height:220px;border-radius:50%;background:#ffbd2e18;filter:blur(2px)}
-.journeyBrand{font-size:clamp(34px,8vw,62px);font-weight:1000;letter-spacing:-2px;line-height:1}.journeyBrand span{color:#ffbd2e}.journeyTag{font-size:13px;letter-spacing:.08em;color:#b8c9d9;margin-top:7px}
-.journeyCopy{max-width:620px;color:#d7e2ec;margin-top:15px;line-height:1.55}.journeyActions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
-.progressRoad{margin-top:18px;padding:13px;border-radius:16px;background:#061523aa;border:1px solid #244b6c}.progressRoadTop{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#b8c9d9}.progressRoad .progress{height:12px;margin-top:8px}.progressRoad .progress i{background:linear-gradient(90deg,#ffbd2e,#35d48f)}
-.storyTiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.storyTile{padding:12px;border-radius:15px;background:#0a2037;border:1px solid #234663}.storyTile b{display:block;font-size:15px}.storyTile small{color:#9fb3c6}
-@media(max-width:650px){.journeyHero{padding:18px}.storyTiles{grid-template-columns:1fr}.journeyBrand{letter-spacing:-1px}}
-</style>
-
-<style id="dashboard-v5">
-.dashTitleRow{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:20px 0 10px}.dashTitleRow h2{margin:0;font-size:21px}.dashTitleRow small{color:#91a8bd}
-.kpiIcon{font-size:20px;margin-bottom:8px}.visualKpis .card{min-height:124px;display:flex;flex-direction:column;justify-content:center}
-.visualKpis .card .num{font-size:25px}.dashboardPanel{box-shadow:0 10px 28px #0002}
-.dashboardPanel .num{font-size:28px}.sectionDivider{height:1px;background:linear-gradient(90deg,transparent,#315a7b,transparent);margin:20px 0}
-</style>
-
-<style id="drilldown-v5">
-.detailHeader{padding:14px;border-radius:16px;background:#0a2037;border:1px solid #2a506f;margin-bottom:10px}.detailHeader b{font-size:18px}
-.detailMeta{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.detailMeta>div{padding:10px;border-radius:12px;background:#071827;border:1px solid #203e58}.detailMeta small{display:block;color:#91a8bd;margin-bottom:3px}
-.statusPill{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:10px;background:#17354f;color:#b8d8f3}
-@media(max-width:520px){.detailMeta{grid-template-columns:1fr}}
-</style>
-
-<style id="social-v5">
-.publicLinks{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.publicLink{flex:1;min-width:145px;padding:12px 14px;border-radius:15px;border:1px solid #284e6d;background:#0a2037;color:#dce8f2;text-align:center}.publicLink.disabled{opacity:.55;cursor:default}
-</style>
-
-<style id="mobile-review-v6">
-html,body{max-width:100%;overflow-x:hidden}
-body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
-.nav{padding-bottom:calc(8px + env(safe-area-inset-bottom));height:auto;min-height:72px}
-.nav button{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.card,.row,.dashboardPanel,.visualBalance,.journeyHero{overflow-wrap:anywhere}
-.modal .box{max-height:86vh;overflow:auto;-webkit-overflow-scrolling:touch}
-input,select,button{font-size:16px}
-@media(max-width:430px){
- .app{padding-left:10px;padding-right:10px}
- .topbar{gap:6px}.topbar .brand{font-size:15px}
- .topbar .actions{gap:5px}.topbar .btn{padding:8px 9px;font-size:11px}
- .visualKpis{grid-template-columns:1fr 1fr}
- .visualKpis .card{min-height:112px;padding:12px}
- .visualKpis .card .num{font-size:21px}
- .journeyActions .btn{flex:1}
- .monthnav{gap:5px}.monthnav button{padding:8px 9px}
-}
-</style>
-
-<style id="release-home-v8">
-.top{justify-content:flex-start;margin-bottom:10px}.top .actions{width:100%;justify-content:flex-start}
-.publicJourney{background:linear-gradient(145deg,#0d2a47,#0a1b2d);border:1px solid #315d80;border-radius:26px;padding:22px 18px;margin:8px 0 16px;box-shadow:0 20px 50px #0005;overflow:hidden;position:relative}
-.publicJourney:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#f7b91c18;right:-80px;bottom:-100px;filter:blur(4px)}
-.publicBrand{font-size:46px;line-height:1;font-weight:950;letter-spacing:-2px;text-align:center;direction:ltr}.publicBrand span{color:#f7b91c}
-.publicTag{text-align:center;letter-spacing:.13em;font-size:11px;color:#b8c8d7;margin-top:10px}
-.publicIntro{text-align:center;max-width:620px;margin:20px auto 0;color:#e2ebf3;line-height:1.7;font-size:15px}
-.publicProgress{margin-top:20px;background:#071725aa;border:1px solid #284d6a;border-radius:18px;padding:15px;position:relative;z-index:1}
-.publicProgressHead{display:flex;justify-content:space-between;align-items:end;gap:12px}.publicProgressHead b{font-size:18px}.publicProgressHead strong{font-size:24px}
-.publicProgressBar{height:10px;background:#17344d;border-radius:99px;overflow:hidden;margin:12px 0 8px}.publicProgressBar i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#f7b91c);border-radius:99px}
-.publicStats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0 18px}
-.publicStat{background:#0b2035;border:1px solid #23445f;border-radius:17px;padding:13px;min-height:92px;cursor:pointer}.publicStat small{display:block;color:#91a7ba;font-size:11px}.publicStat b{display:block;font-size:20px;margin-top:8px}.publicStat em{display:block;color:#8ea3b5;font-style:normal;font-size:10px;margin-top:5px}
-.publicSectionTitle{display:flex;justify-content:space-between;align-items:end;margin:20px 2px 10px}.publicSectionTitle h2{margin:0;font-size:19px}.publicSectionTitle small{color:#8ea3b5}
-.publicTwo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.publicFeature{background:#0b2035;border:1px solid #23445f;border-radius:18px;padding:16px;cursor:pointer}.publicFeature h3{margin:0 0 8px;font-size:16px}.publicFeature .big{font-size:25px;font-weight:900}.publicFeature p{margin:7px 0 0;color:#91a7ba;font-size:11px;line-height:1.5}
-@media(max-width:600px){.publicStats{grid-template-columns:1fr 1fr}.publicTwo{grid-template-columns:1fr}.publicBrand{font-size:43px}.publicJourney{padding:20px 15px}.publicProgressHead strong{font-size:20px}}
-</style>
-
-<style id="public-social-v9">
-.publicActions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}
-.publicAction{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border-radius:15px;text-decoration:none;font-weight:850;border:1px solid #315673;color:#fff;background:#102a43}
-.publicAction.donate{background:linear-gradient(135deg,#f7b91c,#e99a0c);color:#102033;border-color:#f7c84d}
-.publicAction.tiktok{background:#111827;border-color:#334155}
-.pressureCard{background:linear-gradient(145deg,#13243a,#0b1b2c);border:1px solid #34536e;border-radius:20px;padding:17px;margin:12px 0 18px}
-.pressureCard h2{margin:0 0 6px;font-size:19px}.pressureCard>p{margin:0;color:#9db0c0;font-size:12px;line-height:1.55}
-.pressureFlow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.pressureFlow>div{background:#081827;border:1px solid #29465e;border-radius:14px;padding:12px}.pressureFlow small{display:block;color:#8fa5b7;font-size:10px}.pressureFlow b{display:block;font-size:18px;margin-top:6px}
-.pressureExplain{margin-top:12px;padding:11px 12px;border-radius:13px;background:#071521;color:#c7d5e1;font-size:11px;line-height:1.55}
-@media(max-width:600px){.publicActions{grid-template-columns:1fr 1fr}.pressureFlow{grid-template-columns:1fr}.publicAction{font-size:12px;padding:0 8px}}
-</style>
-
-<style id="layout-fix-final">
-.dashboardGrid{align-items:start!important}
-.dashboardPanel{height:auto!important;min-height:0!important;overflow:hidden!important;position:relative}
-.vchart{height:190px!important;min-height:190px!important;overflow:hidden!important;align-items:stretch!important}
-.vcol{height:184px!important;min-height:184px!important;overflow:hidden!important}
-.vpair{height:132px!important;min-height:132px!important;flex:0 0 132px!important}
-.dashboardPanel .section{margin-top:12px!important}
-.dashboardPanel .bars{width:100%;overflow:hidden}
-.dashboardPanel .barrow{grid-template-columns:minmax(80px,1fr) minmax(90px,2fr) auto!important}
-.dashboardPanel .barrow .bar{width:100%!important;height:10px!important;margin:0!important}
-.publicStats,.publicTwo,.pressureFlow{align-items:stretch}
-@media(max-width:700px){.dashboardGrid{display:flex!important;flex-direction:column!important;gap:14px!important}.dashboardGrid>.dashboardPanel{width:100%!important;flex:none!important}.vchart{height:178px!important;min-height:178px!important}.vcol{height:172px!important;min-height:172px!important}.vpair{height:120px!important;min-height:120px!important;flex-basis:120px!important}}
-@media(max-width:430px){.app{padding-left:12px!important;padding-right:12px!important;padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}.nav{z-index:50!important}.publicBrand{font-size:40px!important}.publicIntro{font-size:14px!important}.publicStats{gap:8px!important}.publicStat{min-height:106px!important}.pressureFlow{grid-template-columns:1fr!important}}
-</style>
-</head><body><div class="app" id="app">
-<div class="top"><div class="actions"><button class="btn" id="langBtn">🌐 HE</button><span class="badge" id="modeBadge">👁️ מצב צפייה</span><button class="btn guestOnly" id="adminBtn" data-i="adminLogin">🔐 כניסת מנהל</button><button class="btn adminOnly" id="logoutBtn" data-i="logout">יציאה</button></div></div>
-
-<section id="home" class="page active"><div class="journeyHero staticPreview"><div class="journeyBrand">300K <span>→ ZERO</span></div><div class="journeyTag">TWO JOBS • LONG DAYS • ONE GOAL</div><div class="journeyCopy">מסע אמיתי לצמצום התחייבויות ולבניית עתיד כלכלי יציב יותר. מעקב אחר ההתקדמות, העבודה והמספרים שמאחורי הדרך.</div><div class="storyTiles"><div class="storyTile"><b>💼 עבודה עיקרית</b><small>הבסיס החודשי</small></div><div class="storyTile"><b>🚚 עבודה נוספת</b><small>משלוחים והכנסה נוספת</small></div><div class="storyTile"><b>📈 התקדמות אמיתית</b><small>כל חודש מתועד</small></div></div></div></section>
+<section id="home" class="page active"></section>
 <section id="daily" class="page"></section>
 <section id="status" class="page"></section>
 <section id="history" class="page"></section>
@@ -158,7 +45,8 @@ const BASE={
  '2026-12':{salary:0,delivery:[],fuel:[],days:0,cigs:440,food:320,fun:600,other:0}
  },
  debts:[{name:'הלוואה 1',balance:30000,pay:1500,freq:'כל יום שלישי',note:'כל 1,000 ₪ ירידה בקרן מפחיתים 50 ₪ מהתשלום השבועי'},{name:'הלוואה 2',balance:30000,pay:3000,freq:'חודשי',note:'תנאי הפחתת קרן טרם הושלמו'}],
- recurring:[['הלוואה 1',1500,'כל יום שלישי'],['הלוואה 2',3000,'בכל חודש'],['מעסיק קודם',10000,'ב־10 בכל חודש'],['מזונות',2000,'חודשי'],['חדלות פירעון',2500,'חודשי'],['בית / משק משותף',5000,'חודשי'],['רכב',3000,'חודשי'],['הלוואת אח',2500,'חודשי']],
+ mainLoan:{original:300000,paid:40000,balance:260000,pay:10000,paidCount:4,dueDay:10,note:'הלוואה ראשית של פרויקט 300K → ZERO'},
+ recurring:[['הלוואה 1',1500,'כל יום שלישי'],['הלוואה 2',3000,'בכל חודש'],['הלוואה 300K',10000,'ב־10 בכל חודש'],['מזונות',2000,'חודשי'],['חדלות פירעון',2500,'חודשי'],['בית / משק משותף',5000,'חודשי'],['רכב',3000,'חודשי'],['הלוואת אח',2500,'חודשי']],
  work:{mainStart:'06:00',mainEnd:'17:00',mainHours:11,deliveryWeekdayHours:7,deliveryWeekendHours:15},
  known:[['2026-11','הוצאה',7000,'אח / משפחה','העברה לאח'],['2026-11','הכנסה',5000,'הכנסה אחרת','כסף שהתקבל חזרה מאח'],['2026-10','הוצאה',5000,'התחייבויות','תשלום נוסף למעסיק הקודם']]
 };
@@ -173,12 +61,12 @@ let lang='he',admin=false,month='2026-12',entryType='הכנסה';
 const $=s=>document.querySelector(s), fmt=n=>n==null?'חסר נתון':'₪'+Math.round(n).toLocaleString('he-IL');
 function sum(a){return a.reduce((x,y)=>x+(+y||0),0)}
 function tuesdayCount(k){let [y,m]=k.split('-').map(Number),n=0;for(let d=1;d<=new Date(y,m,0).getDate();d++)if(new Date(y,m-1,d).getDay()===2)n++;return n}
-function currentObligations(k){let tue=tuesdayCount(k),items=[['הלוואה 1 — '+tue+' ימי שלישי',l1Month(k)],['הלוואה 2',3000],['מעסיק קודם',10000]];return{items,total:sum(items.map(x=>x[1]))}}
+function currentObligations(k){let tue=tuesdayCount(k),items=[['הלוואה 1 — '+tue+' ימי שלישי',l1Month(k)],['הלוואה 2',3000],['הלוואה 300K',10000]];return{items,total:sum(items.map(x=>x[1]))}}
 function arrearsMonthly(k){return{items:[['מזונות',2000],['חדלות פירעון',2500],['בית / משק משותף',5000],['רכב',3000],['הלוואת אח',2500]],total:15000}}
 function calcBase(k){let m=BASE.months[k];let income=m.salary+sum(m.delivery)+(k==='2026-11'?5000:0);let recorded=sum(m.fuel)+m.cigs+m.food+m.fun+m.other+(k==='2026-11'?7000:0);let due=currentObligations(k);let arrears=arrearsMonthly(k);return{income,recorded,due:due.total,obligations:due.total,arrearsAdd:arrears.total,expense:recorded+due.total,knownCashNet:income-recorded,requiredNet:income-recorded-due.total,delivery:sum(m.delivery),fuel:sum(m.fuel)}}
 function calc(k){let keys=Object.keys(BASE.months),opening=0,requiredOpening=0,out=null;for(let key of keys){let b=calcBase(key),closing=opening+b.requiredNet,requiredClosing=requiredOpening+b.requiredNet,r={...b,opening,closing,requiredOpening,requiredClosing,net:b.requiredNet};if(key===k)out=r;opening=closing;requiredOpening=requiredClosing}return out||{income:0,recorded:0,due:0,obligations:0,arrearsAdd:0,expense:0,knownCashNet:0,requiredNet:0,delivery:0,fuel:0,opening:0,closing:0,requiredOpening:0,requiredClosing:0,net:0}}
 function workCalc(k){let days=deliveryDays[k]||[],deliveryHours=0,mainHours=0,combinedDays=0;days.forEach(dd=>{let [y,m]=k.split('-').map(Number),dow=new Date(y,m-1,+dd).getDay();if(dow===5||dow===6)deliveryHours+=15;else{deliveryHours+=7;combinedDays++}});let [y,m]=k.split('-').map(Number);if(k!=='2026-12'){for(let d=1;d<=new Date(y,m,0).getDate();d++){let dow=new Date(y,m-1,d).getDay();if(dow>=0&&dow<=4)mainHours+=11}}return{deliveryHours,mainHours,total:deliveryHours+mainHours,combinedDays,mainKnown:k!=='2026-12'}}
-function arrearsAccruedThrough(k){let [y,m]=k.split('-').map(Number);let end=new Date(y,m,0),starts=[['מזונות',new Date(2026,8,1),2000],['חדלות פירעון',new Date(2026,8,1),2500],['בית / משק משותף',new Date(2026,6,1),5000],['רכב',new Date(2026,6,1),3000],['הלוואת אח',new Date(2026,7,1),2500]];return starts.map(([name,st,amt])=>{let months=(end.getFullYear()-st.getFullYear())*12+(end.getMonth()-st.getMonth())+1;months=Math.max(0,months);return{name,monthly:amt,months,accrued:months*amt}})}
+function arrearsAccruedThrough(k){let [y,m]=k.split('-').map(Number);let end=new Date(y,m,0),starts=[['מזונות',new Date(2026,5,1),2000],['חדלות פירעון',new Date(2026,5,1),2500],['בית / משק משותף',new Date(2026,6,1),5000],['רכב',new Date(2026,6,1),3000],['הלוואת אח',new Date(2026,7,1),2500]];return starts.map(([name,st,amt])=>{let months=(end.getFullYear()-st.getFullYear())*12+(end.getMonth()-st.getMonth())+1;months=Math.max(0,months);return{name,monthly:amt,months,accrued:months*amt}})}
 function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.p===id));window.scrollTo(0,0);if(lang!=='he')translateDynamic()}
 function card(title,value,sub,action=''){return `<div class="card ${action?'click':''}" ${action?`onclick="${action}"`:''}><h3>${title}</h3><div class="num">${value}</div>${sub?`<div class="muted tiny">${sub}</div>`:''}</div>`}
 
@@ -186,47 +74,16 @@ function moneyBreakdown(k){let c=calc(k),due=currentObligations(k),groups=[['ה�
 function journey(){let ks=Object.keys(BASE.months);return `<div class="section"><h2>המסלול מספטמבר</h2><div class="list">${ks.map(k=>{let c=calc(k);return `<div class="row click" onclick="openDetail('balance','${k}')"><div><b>${monthLabel(k)}</b><div class="muted tiny">פתיחה ${fmt(c.opening)} • נכנס ${fmt(c.income)} • יצא מתועד ${fmt(c.recorded)} • חיובים ${fmt(c.due)}</div></div><b class="${c.closing>=0?'greenTxt':'redTxt'}">${fmt(c.closing)} ›</b></div>`}).join('')}</div></div>`}
 
 function miniChart(){let ks=['2026-09','2026-10','2026-11','2026-12'],mx=Math.max(...ks.flatMap(k=>[calc(k).income,calc(k).expense]));return `<div class="section"><h2>הכנסות מול יציאות</h2><div class="chart">${ks.map(k=>{let c=calc(k);return `<div class="barcol"><div style="display:flex;align-items:flex-end;height:110px"><div class="bar" style="height:${Math.max(4,c.income/mx*105)}px"></div><div class="bar exp" style="height:${Math.max(4,c.expense/mx*105)}px"></div></div>${monthLabel(k).split(' ')[0]}</div>`}).join('')}</div><div class="muted tiny">כחול — הכנסות • אדום — הוצאות/תשלומים מתועדים בפועל</div></div>`}
-
-
-
-function publicLinksBlock(){
- return `<div class="publicLinks"><div class="publicLink disabled">🎵 TikTok<br><small>קישור יתווסף בהמשך</small></div><div class="publicLink disabled">🤍 תמיכה במסע<br><small>קישור תרומות יתווסף בהמשך</small></div></div>`;
-}
-
-function viewerJourneyHero(){
- let debtNow=sum(BASE.debts.map(d=>d.balance)),debtStart=sum(BASE.debts.map(d=>d.principal||d.balance));
- let paid=Math.max(0,debtStart-debtNow),pct=debtStart?Math.round(paid/debtStart*100):0;
- return `<div class="publicJourney">
-   <div class="publicBrand">300K <span>→ ZERO</span></div>
-   <div class="publicTag">TWO JOBS • LONG DAYS • ONE GOAL</div>
-   <div class="publicIntro">מסע אמיתי לצמצום התחייבויות ולבניית עתיד כלכלי יציב יותר. כאן אפשר לראות את ההתקדמות, הכסף שנכנס ויוצא, החובות והמחיר בזמן — על בסיס הנתונים המתועדים.</div>
-   <div class="publicProgress click" onclick="go('debts')">
-     <div class="publicProgressHead"><div><small class="muted">התקדמות בחובות הפעילים המתועדים</small><b>${fmt(debtNow)} נותרו</b></div><strong>${pct}%</strong></div>
-     <div class="publicProgressBar"><i style="width:${Math.max(1,pct)}%"></i></div>
-     <small class="muted">${paid>0?fmt(paid)+' ירדו מהקרן':'עדיין לא תועדה ירידה מהקרן'} • לחץ לפירוט החובות</small>
-   </div>
- </div>`;
-}
-function visualDashboardHeader(c){
- let health=c.income>0?Math.max(0,Math.min(100,Math.round((c.income-Math.min(c.recorded,c.income))/c.income*100))):0;
- return `<div class="visualHeroGrid"><div class="visualBalance click" onclick="openDetail('balance','${month}')"><div class="muted tiny">תמונת מצב חודשית • ${monthLabel(month)}</div><h2 style="margin:8px 0">המצב שלי</h2><div class="num ${c.knownCashNet>=0?'greenTxt':'redTxt'}">${fmt(c.knownCashNet)}</div><div class="muted tiny">תוצאת תזרים מתועד • לחץ לפירוט מלא</div><div class="drillHint"><span>הכנסות, יציאות, חיובים ופיגורים</span></div></div><div class="dashboardPanel"><div class="visualGauge" style="background:conic-gradient(#35d48f 0 ${health}%,#173550 ${health}% 100%)"><div><b>${health}%</b><small class="muted">יחס חודשי</small></div></div><div class="muted tiny" style="text-align:center;margin-top:8px">מדד המחשה מתוך התנועות המתועדות</div></div></div>`;
-}
-function visualKpiStrip(c){return `<div class="dashTitleRow"><div><h2>תמונת החודש</h2><small>${monthLabel(month)} • לחץ על כל כרטיס לפירוט</small></div></div><div class="visualKpis">${card('💰 הכנסות',fmt(c.income),'מקורות, סכומים ותאריכים',`openDetail('income','${month}')`)}${card('💳 יציאות מתועדות',fmt(c.recorded),'קטגוריות ותנועות בפועל',`openDetail('expense','${month}')`)}${card('📅 חיובים שוטפים',fmt(c.due),'מה אמור לרדת ומתי',`openDetail('obligations','${month}')`)}${card('⚠️ פיגורים',fmt(c.arrearsAdd),'הצטברות והשלמות לפי חודש',`renderArrears();go('arrears')`)}</div>`}
-function visualAnalytics(c){
- let ks=Object.keys(BASE.months),mx=Math.max(1,...ks.flatMap(k=>[calc(k).income,calc(k).recorded]));
- return `<div class="dashTitleRow"><div><h2>מגמות וניתוח</h2><small>אותו קנה מידה • לחיצה על חודש משנה את התצוגה</small></div></div><div class="dashboardGrid section"><div class="dashboardPanel"><h2>הכנסות מול יציאות</h2><div class="vchart">${ks.map(k=>{let x=calc(k);return `<button class="vcol" onclick="month='${k}';renderStatus()"><div class="vpair"><i style="height:${Math.max(3,x.income/mx*100)}%"></i><i style="height:${Math.max(3,x.recorded/mx*100)}%"></i></div><small>${monthLabel(k).split(' ')[0]}</small></button>`}).join('')}</div><div class="legend"><span><i style="background:#34d399"></i>הכנסות</span><span><i style="background:#fb7185"></i>יציאות מתועדות</span></div><div class="drillHint"><span>לחץ על חודש לפירוט</span></div></div><div class="dashboardPanel click" onclick="go('debts')"><h2>חובות והתחייבויות</h2><div class="num redTxt">${fmt(sum(BASE.debts.map(d=>d.balance)))}</div><div class="muted tiny">קרן פעילה • כל חוב נפתח ללוח תשלומים</div><div class="progress" style="margin-top:16px"><i style="width:2%"></i></div><div class="drillHint"><span>קרן, תנאים, מועדים והיסטוריה</span></div></div></div>`;
-}
-
-function legacy_renderHome(){let hk='2026-12',c=calc(hk),w=workCalc(hk);$('#home').innerHTML=`<div class="hero"><span class="badge">מ־300 לאפס • תמונת מצב</span><h1>${admin?'המצב שלי':'הדרך ל־0'}</h1><p class="muted">${admin?'דשבורד אישי — כל מספר ניתן לפתיחה ופירוט.':'תצוגת אורח — לחיצה על כל נתון מסבירה ממה הוא מורכב.'}</p></div><div class="grid">${card('חובות פעילים',fmt(60000),'2 הלוואות • לחץ לפירוט',"go('debts')")}${card('הכנסות דצמבר',fmt(c.income),'משכורת + משלוחים + הכנסה אחרת',"openDetail('income','2026-12')")}${card('הוצאות/תשלומים מתועדים בדצמבר',fmt(c.recorded),'כסף שנרשם כיציאה בפועל',"openDetail('expense','2026-12')")}${card('יתרת סגירה לפי תנועות מתועדות',fmt(c.closing),'פיגורים אינם מנוכים כאן',"openDetail('balance','2026-12')")}</div>${miniChart()}${journey()}${moneyBreakdown('2026-12')}<div class="section"><h2>מה החובות עושים לתזרים?</h2><div class="grid">${card('חודש עם 4 ימי שלישי',fmt(9000),'6,000 הלוואה 1 + 3,000 הלוואה 2')}${card('חודש עם 5 ימי שלישי',fmt(10500),'7,500 הלוואה 1 + 3,000 הלוואה 2')}${card('אם שתי ההלוואות נסגרות',fmt(9000)+'–'+fmt(10500),'תזרים חודשי שמתפנה לפני תשלום חלופי')}</div><div class="row click" style="margin-top:10px" onclick="renderArrears();go('arrears')"><span>⚠️ פיגורים והשלמות</span><b>יתרה מדויקת דורשת שיוך תשלומים ›</b></div></div><div class="section"><h2>התקדמות חובות</h2><div class="row click" onclick="go('debts')"><div style="width:100%"><div style="display:flex;justify-content:space-between"><b>קרן פעילה</b><b>${fmt(60000)}</b></div><div class="progress" style="margin-top:9px"><i style="width:2%"></i></div><div class="drill">פתח חובות ולוחות תשלומים ›</div></div></div></div><div class="section"><h2>המחיר בזמן — דצמבר</h2><div class="kpi3">${card('סה״כ',w.total+' ש׳','',"go('time')")}${card('עבודה ראשית',w.mainKnown?w.mainHours+' ש׳':'חסר נתון','לפי לוח העבודה הידוע',"go('time')")}${card('משלוחים',w.deliveryHours+' ש׳','',"go('time')")}</div></div>`} 
+function renderHome(){let hk='2026-12',c=calc(hk),w=workCalc(hk);$('#home').innerHTML=`<div class="hero"><span class="badge">מ־300 לאפס • תמונת מצב</span><h1>${admin?'המצב שלי':'הדרך ל־0'}</h1><p class="muted">${admin?'דשבורד אישי — כל מספר ניתן לפתיחה ופירוט.':'תצוגת אורח — לחיצה על כל נתון מסבירה ממה הוא מורכב.'}</p></div><div class="grid">${card('חובות פעילים',fmt(60000),'2 הלוואות • לחץ לפירוט',"go('debts')")}${card('הכנסות דצמבר',fmt(c.income),'משכורת + משלוחים + הכנסה אחרת',"openDetail('income','2026-12')")}${card('הוצאות/תשלומים מתועדים בדצמבר',fmt(c.recorded),'כסף שנרשם כיציאה בפועל',"openDetail('expense','2026-12')")}${card('יתרת סגירה לפי תנועות מתועדות',fmt(c.closing),'פיגורים אינם מנוכים כאן',"openDetail('balance','2026-12')")}</div>${miniChart()}${journey()}${moneyBreakdown('2026-12')}<div class="section"><h2>מה החובות עושים לתזרים?</h2><div class="grid">${card('חודש עם 4 ימי שלישי',fmt(9000),'6,000 הלוואה 1 + 3,000 הלוואה 2')}${card('חודש עם 5 ימי שלישי',fmt(10500),'7,500 הלוואה 1 + 3,000 הלוואה 2')}${card('אם שתי ההלוואות נסגרות',fmt(9000)+'–'+fmt(10500),'תזרים חודשי שמתפנה לפני תשלום חלופי')}</div><div class="row click" style="margin-top:10px" onclick="renderArrears();go('arrears')"><span>⚠️ פיגורים והשלמות</span><b>יתרה מדויקת דורשת שיוך תשלומים ›</b></div></div><div class="section"><h2>התקדמות חובות</h2><div class="row click" onclick="go('debts')"><div style="width:100%"><div style="display:flex;justify-content:space-between"><b>קרן פעילה</b><b>${fmt(60000)}</b></div><div class="progress" style="margin-top:9px"><i style="width:2%"></i></div><div class="drill">פתח חובות ולוחות תשלומים ›</div></div></div></div><div class="section"><h2>המחיר בזמן — דצמבר</h2><div class="kpi3">${card('סה״כ',w.total+' ש׳','',"go('time')")}${card('עבודה ראשית',w.mainKnown?w.mainHours+' ש׳':'חסר נתון','לפי לוח העבודה הידוע',"go('time')")}${card('משלוחים',w.deliveryHours+' ש׳','',"go('time')")}</div></div>`} 
 function renderDaily(){let today=localDate();$('#daily').innerHTML=`<div class="hero"><h1>ניהול יומי</h1><p class="muted">פתיחה מהירה, הזנה וסגירה.</p></div><div class="quick"><button class="btn green" onclick="openEntry('הכנסה')">➕ הכנסה</button><button class="btn red" onclick="openEntry('הוצאה')">➖ הוצאה</button></div><div class="section"><h2>קיצורים</h2><div class="tabs"><button class="btn" onclick="quickEntry('הוצאה',40,'סיגריות')">🚬 40</button><button class="btn" onclick="openEntry('הכנסה','משלוחים')">🚚 משלוחים</button><button class="btn" onclick="openEntry('הוצאה','דלק')">⛽ דלק</button><button class="btn" onclick="openEntry('הוצאה','אוכל')">🍔 אוכל</button></div></div><div class="section"><h2>היום</h2><div id="localToday" class="list"></div></div>`;renderLocalToday(today)}
-function legacy_renderStatus(){let c=calc(month),w=workCalc(month);$('#status').innerHTML=`<div class="hero"><h1>המצב שלי</h1><p class="muted">דשבורד חודשי מלא. כל כרטיס נפתח לפירוט.</p><div class="notice">הוצאות = כסף שנרשם כיציאה בפועל. חיובים שוטפים מוצגים בנפרד כל עוד סטטוס התשלום חסר. פיגורים אינם נרשמים כהוצאה — הם מצטברים במסך פיגורים עד שתזין תשלום.</div></div>${monthPicker()}<div class="grid">${card('הכנסות',fmt(c.income),'משכורת / משלוחים / אחר',`openDetail('income','${month}')`)}${card('הוצאות/תשלומים מתועדים',fmt(c.recorded),'כסף שיצא לפי המידע הקיים',`openDetail('expense','${month}')`)}${card('חיובים שוטפים',fmt(c.due),'הלוואות + מעסיק קודם • סטטוס תשלום חסר',`openDetail('obligations','${month}')`)}${card('תוצאת תזרים מתועד',fmt(c.knownCashNet),'הכנסות פחות יציאות מתועדות',`openDetail('balance','${month}')`)}${card('יתרת סגירה מתועדת',fmt(c.closing),'רצף חודשי • ללא הפיגורים',`openDetail('balance','${month}')`)}${card('תוספת לפיגורים החודש',fmt(c.arrearsAdd),'לא נחשב כהוצאה ששולמה',`renderArrears();go('arrears')`)}${card('חובות פעילים',fmt(60000),'פתח לוחות תשלומים',`go('debts')`)}</div><div class="section"><h2>זרימת החודש</h2><div class="list">${detailRow(month==='2026-09'?'תחילת המעקב':'יתרת פתיחה',c.opening)}${detailRow('הכנסות',c.income,`openDetail('income','${month}')`)}${detailRow('הוצאות/תשלומים מתועדים',c.recorded,`openDetail('expense','${month}')`)}${detailRow('תוצאת תזרים מתועד',c.knownCashNet)}${detailRow('יתרת סגירה מתועדת',c.closing,`openDetail('balance','${month}')`)}</div></div><div class="section"><h2>עומס שלא נרשם כתשלום</h2><div class="list"><div class="row click" onclick="openDetail('obligations','${month}')"><span>חיובים שוטפים — סטטוס תשלום חסר</span><b>${fmt(c.due)} ›</b></div><div class="row click" onclick="renderArrears();go('arrears')"><span>תוספת לפיגורים החודש</span><b>${fmt(c.arrearsAdd)} ›</b></div></div></div><div class="section"><h2>המחיר בזמן</h2><div class="kpi3">${card('סה״כ',w.mainKnown?w.total+' ש׳':'חסר נתון','',`go('time')`)}${card('עבודה ראשית',w.mainKnown?w.mainHours+' ש׳':'חסר נתון',w.mainKnown?'א׳–ה׳ 06:00–17:00':'שעות העבודה החדשה טרם הוגדרו',`go('time')`)}${card('משלוחים',w.deliveryHours+' ש׳','לפי ימי המשלוחים המתועדים',`go('time')`)}</div></div>${miniChart()}${moneyBreakdown(month)}`}
+function renderStatus(){let c=calc(month),w=workCalc(month);$('#status').innerHTML=`<div class="hero"><h1>המצב שלי</h1><p class="muted">דשבורד חודשי מלא. כל כרטיס נפתח לפירוט.</p><div class="notice">הוצאות = כסף שנרשם כיציאה בפועל. חיובים שוטפים מוצגים בנפרד כל עוד סטטוס התשלום חסר. פיגורים אינם נרשמים כהוצאה — הם מצטברים במסך פיגורים עד שתזין תשלום.</div></div>${monthPicker()}<div class="grid">${card('הכנסות',fmt(c.income),'משכורת / משלוחים / אחר',`openDetail('income','${month}')`)}${card('הוצאות/תשלומים מתועדים',fmt(c.recorded),'כסף שיצא לפי המידע הקיים',`openDetail('expense','${month}')`)}${card('חיובים שוטפים',fmt(c.due),'הלוואות + מעסיק קודם • סטטוס תשלום חסר',`openDetail('obligations','${month}')`)}${card('תוצאת תזרים מתועד',fmt(c.knownCashNet),'הכנסות פחות יציאות מתועדות',`openDetail('balance','${month}')`)}${card('יתרת סגירה מתועדת',fmt(c.closing),'רצף חודשי • ללא הפיגורים',`openDetail('balance','${month}')`)}${card('תוספת לפיגורים החודש',fmt(c.arrearsAdd),'לא נחשב כהוצאה ששולמה',`renderArrears();go('arrears')`)}${card('חובות פעילים',fmt(60000),'פתח לוחות תשלומים',`go('debts')`)}</div><div class="section"><h2>זרימת החודש</h2><div class="list">${detailRow(month==='2026-09'?'תחילת המעקב':'יתרת פתיחה',c.opening)}${detailRow('הכנסות',c.income,`openDetail('income','${month}')`)}${detailRow('הוצאות/תשלומים מתועדים',c.recorded,`openDetail('expense','${month}')`)}${detailRow('תוצאת תזרים מתועד',c.knownCashNet)}${detailRow('יתרת סגירה מתועדת',c.closing,`openDetail('balance','${month}')`)}</div></div><div class="section"><h2>עומס שלא נרשם כתשלום</h2><div class="list"><div class="row click" onclick="openDetail('obligations','${month}')"><span>חיובים שוטפים — סטטוס תשלום חסר</span><b>${fmt(c.due)} ›</b></div><div class="row click" onclick="renderArrears();go('arrears')"><span>תוספת לפיגורים החודש</span><b>${fmt(c.arrearsAdd)} ›</b></div></div></div><div class="section"><h2>המחיר בזמן</h2><div class="kpi3">${card('סה״כ',w.mainKnown?w.total+' ש׳':'חסר נתון','',`go('time')`)}${card('עבודה ראשית',w.mainKnown?w.mainHours+' ש׳':'חסר נתון',w.mainKnown?'א׳–ה׳ 06:00–17:00':'שעות העבודה החדשה טרם הוגדרו',`go('time')`)}${card('משלוחים',w.deliveryHours+' ש׳','לפי ימי המשלוחים המתועדים',`go('time')`)}</div></div>${miniChart()}${moneyBreakdown(month)}`}
 function monthPicker(){return `<div class="monthbar"><button class="btn" onclick="moveMonth(-1)">›</button><b>${monthLabel(month)}</b><button class="btn" onclick="moveMonth(1)">‹</button></div>`}
 function monthLabel(k){return({'2026-09':'ספטמבר 2026','2026-10':'אוקטובר 2026','2026-11':'נובמבר 2026','2026-12':'דצמבר 2026'})[k]||k}
 function moveMonth(d){let ks=Object.keys(BASE.months),i=ks.indexOf(month);i=Math.max(0,Math.min(ks.length-1,i+d));month=ks[i];renderStatus();renderHistory()}
-function legacy_renderHistory(){let rows=Object.keys(BASE.months).map(k=>{let c=calc(k);return `<div class="row click" onclick="month='${k}';renderHistory();openDetail('balance','${k}')"><div><b>${monthLabel(k)}</b><div class="muted tiny">הכנסות ${fmt(c.income)} • יצא מתועד ${fmt(c.recorded)} • חיובים ${fmt(c.due)} • פיגורים +${fmt(c.arrearsAdd)}</div></div><b class="${c.closing>=0?'greenTxt':'redTxt'}">${fmt(c.closing)}</b></div>`}).join('');let c=calc(month);$('#history').innerHTML=`<div class="hero"><h1>היסטוריה</h1><p class="muted">הפרדה בין כסף שיצא בפועל, חיובים שסטטוס התשלום שלהם חסר ופיגורים שלא שולמו.</p></div>${monthPicker()}<div class="grid">${card('הכנסות',fmt(c.income),'',`openDetail('income','${month}')`)}${card('הוצאות/תשלומים מתועדים',fmt(c.recorded),'',`openDetail('expense','${month}')`)}${card('חיובים שוטפים',fmt(c.due),tuesdayCount(month)+' ימי שלישי',`openDetail('obligations','${month}')`)}${card('תוספת לפיגורים',fmt(c.arrearsAdd),'לא נכלל בהוצאות ששולמו',`renderArrears();go('arrears')`)}${card('תוצאת תזרים מתועד',fmt(c.knownCashNet),'הכנסות פחות יציאות מתועדות',`openDetail('balance','${month}')`)}${card('יתרת סגירה מתועדת',fmt(c.closing),'כולל החודש הקודם',`openDetail('balance','${month}')`)}${card('דלק',fmt(c.fuel),'',`openDetail('fuel','${month}')`)}</div><div class="section"><h2>כל החודשים</h2><div class="list">${rows}</div></div>`}
-function debtSchedule1(){let out=[],d=new Date(2026,8,1),end=new Date(2026,11,31);while(d<=end){if(d.getDay()===2)out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
-function openDebt(i){let d=BASE.debts[i],rows='';if(i===0){let ds=debtSchedule1();rows=ds.map((x,n)=>`<div class="row"><span>${x.toLocaleDateString('he-IL')} • מועד ${n+1}</span><b>${fmt(1500)} · חסר מידע</b></div>`).join('');$('#detail').innerHTML=`<div class="hero"><button class="btn" onclick="go('debts')">‹ חזרה</button><h1>הלוואה 1 — לוח תשלומים</h1></div><div class="grid">${card('קרן התחלתית',fmt(30000),'01/09/2026')}${card('יתרת קרן',fmt(30000),'התשלומים השבועיים אינם מורידים קרן')}${card('מועדי תשלום עד 31/12',ds.length+'','1,500 ₪ בכל יום שלישי')}${card('סה״כ שהיה אמור להשתלם',fmt(ds.length*1500),'סטטוס בפועל: חסר מידע')}</div><div class="section"><h2>לוח תשלומים</h2><div class="list schedule">${rows}</div></div><div class="notice">תשלום שוטף וירידת קרן מוצגים בנפרד. ירידת קרן תירשם רק כאשר קיים תשלום נוסף לקרן.</div>`}else{let months=['ספטמבר 2026','אוקטובר 2026','נובמבר 2026','דצמבר 2026'];rows=months.map((x,n)=>`<div class="row"><span>${x}</span><b>${fmt(3000)} · חסר מידע</b></div>`).join('');$('#detail').innerHTML=`<div class="hero"><button class="btn" onclick="go('debts')">‹ חזרה</button><h1>הלוואה 2 — לוח תשלומים</h1></div><div class="grid">${card('קרן התחלתית',fmt(30000),'')}${card('יתרת קרן',fmt(30000),'')}${card('תשלום חודשי',fmt(3000),'')}${card('סה״כ מועדים ספט׳–דצ׳',fmt(12000),'4 מועדים · סטטוס בפועל חסר מידע')}</div><div class="section"><h2>לוח תשלומים</h2><div class="list schedule">${rows}</div></div>`}go('detail')}
-function legacy_renderArrears(){let target=month||'2026-12',rows=arrearsAccruedThrough(target),total=sum(rows.map(x=>x.accrued));$('#arrears').innerHTML=`<div class="hero"><button class="btn" onclick="go('debts')">‹ חזרה</button><h1>פיגורים והשלמות</h1><p class="muted">מצטבר אוטומטית חודש־חודש. פיגור יורד רק כאשר מוזן תשלום ומשויך אליו.</p></div>${monthPicker()}<div class="grid">${card('הצטברות מחושבת עד '+monthLabel(target),fmt(total),'לפני שיוך תשלומים בפועל')}${card('תוספת חודשית נוכחית',fmt(15000),'מזונות + חדלות + בית + רכב + הלוואת אח')}</div><div class="notice">הסכום הוא הצטברות ברוטו לפי מועדי ההתחלה והסכומים שמסרת. הוא אינו טענה שזו יתרת הפיגור הסופית, כי עדיין חסר שיוך מלא של תשלומים שבוצעו.</div><div class="section list">${rows.map(x=>`<div class="card"><h3>${x.name}</h3><div class="num">${fmt(x.accrued)}</div><div class="muted tiny">${fmt(x.monthly)} לחודש × ${x.months} חודשים • תשלום משויך: חסר מידע</div></div>`).join('')}</div><div class="section"><h2>תנועות ידועות מול האח</h2><div class="list">${detailRow('הועבר לאח בנובמבר',7000)}${detailRow('התקבל חזרה מהאח בנובמבר',5000)}</div><div class="notice" style="margin-top:10px">שתי התנועות נשמרות בנפרד. לא בוצע קיזוז או שיוך אוטומטי לפיגור מסוים.</div></div>`}
+function renderHistory(){let rows=Object.keys(BASE.months).map(k=>{let c=calc(k);return `<div class="row click" onclick="month='${k}';renderHistory()"><div><b>${monthLabel(k)}</b><div class="muted tiny">הכנסות ${fmt(c.income)} • יצא מתועד ${fmt(c.recorded)} • חיובים ${fmt(c.due)} • פיגורים +${fmt(c.arrearsAdd)}</div></div><b class="${c.closing>=0?'greenTxt':'redTxt'}">${fmt(c.closing)}</b></div>`}).join('');let c=calc(month);$('#history').innerHTML=`<div class="hero"><h1>היסטוריה</h1><p class="muted">הפרדה בין כסף שיצא בפועל, חיובים שסטטוס התשלום שלהם חסר ופיגורים שלא שולמו.</p></div>${monthPicker()}<div class="grid">${card('הכנסות',fmt(c.income),'',`openDetail('income','${month}')`)}${card('הוצאות/תשלומים מתועדים',fmt(c.recorded),'',`openDetail('expense','${month}')`)}${card('חיובים שוטפים',fmt(c.due),tuesdayCount(month)+' ימי שלישי',`openDetail('obligations','${month}')`)}${card('תוספת לפיגורים',fmt(c.arrearsAdd),'לא נכלל בהוצאות ששולמו',`renderArrears();go('arrears')`)}${card('תוצאת תזרים מתועד',fmt(c.knownCashNet),'הכנסות פחות יציאות מתועדות',`openDetail('balance','${month}')`)}${card('יתרת סגירה מתועדת',fmt(c.closing),'כולל החודש הקודם',`openDetail('balance','${month}')`)}${card('דלק',fmt(c.fuel),'',`openDetail('fuel','${month}')`)}</div><div class="section"><h2>כל החודשים</h2><div class="list">${rows}</div></div>`}
+function debtSchedule1(){let out=[],d=new Date(2026,5,23),end=new Date(2026,11,31);while(d<=end){if(d.getDay()===2)out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
+function openDebt(i){let d=BASE.debts[i],rows='';if(i===0){let ds=debtSchedule1();rows=ds.map((x,n)=>`<div class="row"><span>${x.toLocaleDateString('he-IL')} • מועד ${n+1}</span><b>${fmt(1500)} · חסר מידע</b></div>`).join('');$('#detail').innerHTML=`<div class="hero"><button class="btn" onclick="go('debts')">‹ חזרה</button><h1>הלוואה 1 — לוח תשלומים</h1></div><div class="grid">${card('קרן התחלתית',fmt(30000),'23/06/2026')}${card('יתרת קרן',fmt(30000),'התשלומים השבועיים אינם מורידים קרן')}${card('מועדי תשלום עד 31/12',ds.length+'','1,500 ₪ בכל יום שלישי')}${card('סה״כ שהיה אמור להשתלם',fmt(ds.length*1500),'סטטוס בפועל: חסר מידע')}</div><div class="section"><h2>לוח תשלומים</h2><div class="list schedule">${rows}</div></div><div class="notice">תשלום שוטף וירידת קרן מוצגים בנפרד. ירידת קרן תירשם רק כאשר קיים תשלום נוסף לקרן.</div>`}else{let months=['ספטמבר 2026','אוקטובר 2026','נובמבר 2026','דצמבר 2026'];rows=months.map((x,n)=>`<div class="row"><span>${x}</span><b>${fmt(3000)} · חסר מידע</b></div>`).join('');$('#detail').innerHTML=`<div class="hero"><button class="btn" onclick="go('debts')">‹ חזרה</button><h1>הלוואה 2 — לוח תשלומים</h1></div><div class="grid">${card('קרן התחלתית',fmt(30000),'')}${card('יתרת קרן',fmt(30000),'')}${card('תשלום חודשי',fmt(3000),'')}${card('סה״כ מועדים ספט׳–דצ׳',fmt(12000),'4 מועדים · סטטוס בפועל חסר מידע')}</div><div class="section"><h2>לוח תשלומים</h2><div class="list schedule">${rows}</div></div>`}go('detail')}
+function renderArrears(){let target=month||'2026-12',rows=arrearsAccruedThrough(target),total=sum(rows.map(x=>x.accrued));$('#arrears').innerHTML=`<div class="hero"><button class="btn" onclick="go('debts')">‹ חזרה</button><h1>פיגורים והשלמות</h1><p class="muted">מצטבר אוטומטית חודש־חודש. פיגור יורד רק כאשר מוזן תשלום ומשויך אליו.</p></div>${monthPicker()}<div class="grid">${card('הצטברות מחושבת עד '+monthLabel(target),fmt(total),'לפני שיוך תשלומים בפועל')}${card('תוספת חודשית נוכחית',fmt(15000),'מזונות + חדלות + בית + רכב + הלוואת אח')}</div><div class="notice">הסכום הוא הצטברות ברוטו לפי מועדי ההתחלה והסכומים שמסרת. הוא אינו טענה שזו יתרת הפיגור הסופית, כי עדיין חסר שיוך מלא של תשלומים שבוצעו.</div><div class="section list">${rows.map(x=>`<div class="card"><h3>${x.name}</h3><div class="num">${fmt(x.accrued)}</div><div class="muted tiny">${fmt(x.monthly)} לחודש × ${x.months} חודשים • תשלום משויך: חסר מידע</div></div>`).join('')}</div><div class="section"><h2>תנועות ידועות מול האח</h2><div class="list">${detailRow('הועבר לאח בנובמבר',7000)}${detailRow('התקבל חזרה מהאח בנובמבר',5000)}</div><div class="notice" style="margin-top:10px">שתי התנועות נשמרות בנפרד. לא בוצע קיזוז או שיוך אוטומטי לפיגור מסוים.</div></div>`}
 function renderDebts(){let total=sum(BASE.debts.map(d=>d.balance)),ds=debtSchedule1();$('#debts').innerHTML=`<div class="hero"><h1>חובות והתחייבויות</h1><p class="muted">לחץ על כל חוב לקבלת לוח תשלומים מלא.</p></div><div class="grid">${card('סה״כ קרן',fmt(total),'30,000 + 30,000')}${card('מועדי הלוואה 1',fmt(ds.length*1500),ds.length+' מועדים עד 31/12 · לא בהכרח שולם',`openDebt(0)`) }</div><div class="section"><h2>הלוואות</h2><div class="list"><div class="row click" onclick="openDebt(0)"><div><b>הלוואה 1</b><div class="muted tiny">30,000 ₪ • 1,500 ₪ כל יום שלישי</div></div><b>לוח תשלומים ›</b></div><div class="row click" onclick="openDebt(1)"><div><b>הלוואה 2</b><div class="muted tiny">30,000 ₪ • 3,000 ₪ בחודש</div></div><b>לוח תשלומים ›</b></div></div></div><div class="section"><div class="row click" onclick="renderArrears();go('arrears')"><span>⚠️ פיגורים והשלמות</span><b>פתח פירוט ›</b></div></div><div class="section"><h2>התחייבויות נוספות</h2><div class="list">${BASE.recurring.slice(2,3).map((x,i)=>`<div class="row click" onclick="openCommitment(${i+2})"><span>${x[0]}<div class="muted tiny">${x[2]}</div></span><b>${fmt(x[1])} ›</b></div>`).join('')}</div></div>`}
 function openCommitment(i){let x=BASE.recurring[i],months=['2026-09','2026-10','2026-11','2026-12'];let rows=months.map(k=>detailRow(monthLabel(k),x[1])).join('');$('#detail').innerHTML=`<div class="hero"><button class="btn" onclick="go('debts')">‹ חזרה</button><h1>${x[0]}</h1><p class="muted">${x[2]} • ${fmt(x[1])}</p></div><div class="section"><h2>חישוב חודשי לפי ההתחייבות הקיימת</h2><div class="list">${rows}</div></div><div class="notice">המסך מציג את ההתחייבות לפי הכלל שהוגדר. תשלום בפועל ופיגור צריכים להישען על תנועה מתועדת ולא על עצם קיום ההתחייבות.</div>`;go('detail')}
 function renderTime(){let keys=['2026-09','2026-10','2026-11'];let boxes=keys.map(k=>{let w=workCalc(k);return card(monthLabel(k),w.total+' שעות','עבודה ראשית + משלוחים')}).join('');let totals=keys.reduce((a,k)=>{let w=workCalc(k);a.main+=w.mainHours;a.del+=w.deliveryHours;return a},{main:0,del:0});$('#time').innerHTML=`<div class="hero"><h1>המחיר בזמן</h1><p class="muted">כמה שעות עבודה הושקעו בתקופה שבה עבדת בעבודה הראשית ובמשלוחים.</p></div><div class="grid">${boxes}${card('סה״כ ספט׳–נוב׳',(totals.main+totals.del)+' שעות','עבודה ראשית + משלוחים')}</div><div class="section"><h2>פירוט</h2><div class="list">${keys.map(k=>{let w=workCalc(k);return `<div class="card"><h3>${monthLabel(k)}</h3><div class="row"><span>עבודה ראשית 06:00–17:00 <span class="muted tiny">(לפי לוח העבודה הידוע)</span></span><b>${w.mainHours} שעות</b></div><div class="row"><span>משלוחים</span><b>${w.deliveryHours} שעות</b></div><div class="row"><span>סה״כ</span><b>${w.total} שעות</b></div><div class="muted tiny" style="margin-top:8px">ימי משלוחים: ${(deliveryDays[k]||[]).length} • ביום א׳–ה׳ עם משלוחים: 18 שעות רצופות משעה 06:00 עד 00:00 • שישי/שבת: 15 שעות</div><button class="btn" style="margin-top:9px" onclick="openWorkDays('${k}')">פירוט ימי עבודה ›</button></div>`}).join('')}</div></div><div class="notice" style="margin-top:14px">החישוב משתמש בימי המשלוחים שכבר קיימים. העבודה הראשית מחושבת א׳–ה׳, 06:00–17:00, לפי הכלל שמסרת.</div>`}
@@ -296,23 +153,23 @@ function openDetail(type,k){let c=calc(k),rows='',title='';if(type==='income'||t
 function allocations(){try{return JSON.parse(localStorage.getItem('aviArrearsAllocations')||'[]')}catch{return []}}
 function renderArrears(){let k=month,rows=arrearsAccruedThrough(k),a=allocations(),gross=sum(rows.map(x=>x.accrued));$('#arrears').innerHTML=`<div class="hero"><h1>פיגורים והשלמות</h1><p>דו״ח נפרד — לא חלק ממאזן ההוצאות.</p></div>${monthPicker()}<div class="grid">${card('הצטברות ברוטו',fmt(gross),'לפני תשלומים שלא שויכו')}${card('תוספת חודשית',fmt(15000),'5 סעיפים')}</div><div class="section list">${rows.map((x,i)=>{let paid=sum(a.filter(v=>v.name===x.name&&v.date.slice(0,7)<=k).map(v=>v.amount));return `<div class="card"><h3>${x.name}</h3><div class="num">${fmt(x.accrued)}</div><p>${fmt(x.monthly)} × ${x.months} חודשים</p><p>שיוך מקומי: ${fmt(paid)} · יתרה לפני שיוכים חסרים: ${fmt(Math.max(0,x.accrued-paid))}</p>${admin?`<button class="btn" onclick="allocateArrear(${i})">שיוך תשלום</button>`:''}</div>`}).join('')}</div><div class="notice">בית ורכב מיולי, הלוואת אח מאוגוסט; מזונות וחדלות מספטמבר כהנחת מעקב. יתרה סופית טרם אומתה. העברה לאח 7,000 וקבלה 5,000 בנובמבר לא שויכו אוטומטית.</div>`}
 function allocateArrear(i){if(!admin)return;let x=arrearsAccruedThrough(month)[i],amount=Number(prompt('סכום תשלום שכבר נרשם — לשיוך בלבד'));if(!Number.isFinite(amount)||amount<=0)return;let date=prompt('תאריך תשלום YYYY-MM-DD',month+'-01');if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return;let a=allocations();a.push({name:x.name,amount,date});localStorage.setItem('aviArrearsAllocations',JSON.stringify(a));renderArrears()}
-$('#langBtn').onclick=()=>{lang=lang==='he'?'en':lang==='en'?'ru':'he';renderAll()};$('#adminBtn').onclick=()=>{$('#codeInput').value='';$('#loginErr').textContent='';$('#loginModal').classList.add('show')};$('#logoutBtn').onclick=()=>setAdmin(false);document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).classList.remove('show'));$('#saveEntry').onclick=saveEntry;document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));renderAll();
+$('#langBtn').onclick=()=>{lang=lang==='he'?'en':lang==='en'?'ru':'he';renderAll()};$('#adminBtn').onclick=()=>{$('#codeInput').value='';$('#loginErr').textContent='';$('#loginModal').classList.add('show')};$('#logoutBtn').onclick=()=>setAdmin(false);$('#loginGo').onclick=async()=>{let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('#codeInput').value)),h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');if(h==='4dea5c7cb70f50322ec9d734aa4aa078be9227c05251e18991c596f387552370'){$('#loginModal').classList.remove('show');setAdmin(true)}else $('#loginErr').textContent='קוד שגוי'};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).classList.remove('show'));$('#saveEntry').onclick=saveEntry;document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));renderAll();
 const _od=openDetail;openDetail=function(t,k){_od(t,k);if(t==='obligations')payUI(k)};
 function renderWhere(){let k=month,c=calc(k),pd=paidMap(),ob=currentObligations(k).items,inc=incomes(k),ex=expenses(k),L=x=>detailRow(x[0],x[1],x[2]?`openDetail('${x[2]}','${k}')`:'');
 $('#where').innerHTML=`<div class="hero"><h1>לאן הלך הכסף?</h1><p class="muted">בחר חודש, עבור על הסעיפים וראה אם חסרה הוצאה.</p></div>${monthPicker()}<div class="card section"><h2 class="greenTxt">נכנס</h2>${inc.map(L).join('')||'<div class="empty">חסר נתון</div>'}${detailRow('מתוכם נטו משלוחים (אחרי דלק)',c.delivery-c.fuel)}${detailRow('סה״כ הכנסות',c.income)}</div><div class="card section"><h2 class="redTxt">יצא בפועל</h2>${ex.map(L).join('')}${ob.map((x,i)=>pd[k+'|'+i]?detailRow(x[0]+' — שולם',x[1]):'').join('')}</div><div class="card section"><h2 class="amber">נדרש ולא שולם</h2>${ob.map((x,i)=>pd[k+'|'+i]?'':detailRow(x[0],x[1],`openDetail('obligations','${k}')`)).join('')||'<div class="empty">הכל שולם</div>'}</div><div class="card section">${detailRow('סה״כ הכנסות',c.income)}${detailRow('סה״כ יצא + נדרש',c.expense)}<div class="row"><b>הפרש</b><b class="${c.net>=0?'greenTxt':'redTxt'}">${fmt(c.net)}</b></div><p class="muted tiny">פיגורים אינם כלולים. חסרה הוצאה? הוסף אותה במסך היומי.</p></div>`}
 const _ra=renderAll;renderAll=function(){_ra();renderWhere()};renderWhere();
-function supportCard(){return admin?'':'<a class="card section click" style="display:block;color:inherit;text-decoration:none" target="_blank" rel="noopener" href="https://my.israelgives.org/en/fundme/RebuildTogether"><h3>רוצים לעזור?</h3><div class="num">300K → ZERO ❤️</div><div class="muted tiny">עמוד הקמפיין ›</div></a>'}
+function supportCard(){return admin?'':'<a class="card section click" style="display:block;color:inherit;text-decoration:none" target="_blank" rel="noopener" href="https://my.israelgives.org/he/campaign/RebuildTogether"><h3>רוצים לעזור?</h3><div class="num">300K → ZERO ❤️</div><div class="muted tiny">עמוד הקמפיין ›</div></a>'}
 
 function isoD(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function l1Pays(){try{return JSON.parse(localStorage.getItem('aviL1')||'{}')}catch(e){return{}}}
-function l1State(){let pays=l1Pays(),red=0,rows=[],d=new Date(2026,8,1);while(d<=new Date(2026,11,31)){if(d.getDay()===2){let k=isoD(d),due=1500-50*Math.floor(red/1000),paid=pays[k];rows.push({k,due,paid,red});if(paid!=null&&paid>due)red=Math.min(30000,red+paid-due)}d.setDate(d.getDate()+1)}let next=1500-50*Math.floor(red/1000);return{rows,red,balance:30000-red,weekly:next}}
+function l1State(){let pays=l1Pays(),red=0,rows=[],d=new Date(2026,5,23);while(d<=new Date(2026,11,31)){if(d.getDay()===2){let k=isoD(d),due=1500-50*Math.floor(red/1000),paid=pays[k];rows.push({k,due,paid,red});if(paid!=null&&paid>due)red=Math.min(30000,red+paid-due)}d.setDate(d.getDate()+1)}let next=1500-50*Math.floor(red/1000);return{rows,red,balance:30000-red,weekly:next}}
 function l1Month(k){return sum(l1State().rows.filter(r=>r.k.startsWith(k)).map(r=>r.due))}
 function capacity(){return sum(['2026-09','2026-10','2026-11'].map(k=>{let c=calc(k);return c.income-(c.recorded-c.paidSum)}))/3}
 function setL1(k,v){let m=l1Pays();v===''?delete m[k]:m[k]=+v;localStorage.setItem('aviL1',JSON.stringify(m));renderAll();openDebt(0)}
 const _odb=openDebt;openDebt=function(i){if(i!==0)return _odb(i);let st=l1State(),cap=capacity(),perMonth=st.weekly*52/12,free=cap-10000-3000-perMonth;
-$('#detail').innerHTML=`<div class="hero"><button class="btn" onclick="go('debts')">‹ חזרה</button><h1>הלוואה 1 — הלוואה עומדת</h1><p class="muted">1,500 ₪ בכל יום שלישי. התשלום הרגיל לא מוריד קרן. רק סכום מעל התשלום הנדרש מוריד קרן, ועל כל 1,000 ₪ כאלה התשלום השבועי יורד ב־50 ₪.</p></div><div class="grid">${card('קרן התחלתית',fmt(30000),'')}${card('ירד מהקרן',fmt(st.red),'מתשלומים מעבר לנדרש')}${card('יתרת קרן',fmt(st.balance),'')}${card('תשלום שבועי כרגע',fmt(st.weekly),'')}</div><div class="card section"><h2>כמה כסף נשאר לי?</h2>${detailRow('ממוצע חודשי פנוי (הכנסות פחות הוצאות, ספט׳–נוב׳)',cap)}${detailRow('פחות מעסיק קודם',10000)}${detailRow('פחות הלוואה 2',3000)}${detailRow('פחות הלוואה 1 (בממוצע חודשי)',perMonth)}<div class="row"><b>אפשר להוסיף לקרן בחודש</b><b class="${free>=0?'greenTxt':'redTxt'}">${fmt(free)}</b></div><p class="muted tiny">הערכה לפי הנתונים הקיימים, לפני פיגורים ולפני התחייבויות שחסר להן סכום.</p></div><div class="section"><h2>לוח תשלומים</h2><div class="list">${st.rows.map(r=>`<div class="row"><span>${r.k} • נדרש ${fmt(r.due)}</span>${admin?`<input type="number" style="width:110px" value="${r.paid??''}" placeholder="שולם" onchange="setL1('${r.k}',this.value)">`:`<b>${r.paid==null?'לא דווח':fmt(r.paid)}</b>`}</div>`).join('')}</div></div>`;go('detail')};
+$('#detail').innerHTML=`<div class="hero"><button class="btn" onclick="go('debts')">‹ חזרה</button><h1>הלוואה 1 — הלוואה עומדת</h1><p class="muted">1,500 ₪ בכל יום שלישי. התשלום הרגיל לא מוריד קרן. רק סכום מעל התשלום הנדרש מוריד קרן, ועל כל 1,000 ₪ כאלה התשלום השבועי יורד ב־50 ₪.</p></div><div class="grid">${card('קרן התחלתית',fmt(30000),'')}${card('ירד מהקרן',fmt(st.red),'מתשלומים מעבר לנדרש')}${card('יתרת קרן',fmt(st.balance),'')}${card('תשלום שבועי כרגע',fmt(st.weekly),'')}</div><div class="card section"><h2>כמה כסף נשאר לי?</h2>${detailRow('ממוצע חודשי פנוי (הכנסות פחות הוצאות, ספט׳–נוב׳)',cap)}${detailRow('פחות הלוואה 300K',10000)}${detailRow('פחות הלוואה 2',3000)}${detailRow('פחות הלוואה 1 (בממוצע חודשי)',perMonth)}<div class="row"><b>אפשר להוסיף לקרן בחודש</b><b class="${free>=0?'greenTxt':'redTxt'}">${fmt(free)}</b></div><p class="muted tiny">הערכה לפי הנתונים הקיימים, לפני פיגורים ולפני התחייבויות שחסר להן סכום.</p></div><div class="section"><h2>לוח תשלומים</h2><div class="list">${st.rows.map(r=>`<div class="row"><span>${r.k} • נדרש ${fmt(r.due)}</span>${admin?`<input type="number" style="width:110px" value="${r.paid??''}" placeholder="שולם" onchange="setL1('${r.k}',this.value)">`:`<b>${r.paid==null?'לא דווח':fmt(r.paid)}</b>`}</div>`).join('')}</div></div>`;go('detail')};
 function timeCost(){let h=0,eve=0,wk=0;['2026-09','2026-10','2026-11'].forEach(k=>{h+=workCalc(k).total;(deliveryDays[k]||[]).forEach(d=>{let [y,m]=k.split('-').map(Number),w=new Date(y,m-1,+d).getDay();(w===5||w===6)?wk++:eve++})});return `<div class="card section"><h2>המחיר בזמן</h2><div class="muted">מספטמבר עד נובמבר</div><div class="num">${h} שעות עבודה</div><div class="list" style="margin-top:10px"><div class="row"><span>ערבים של משלוחים (17:00–00:00)</span><b>${eve}</b></div><div class="row"><span>ימי שישי/שבת של משלוחים</span><b>${wk}</b></div></div><p class="muted tiny">אלה ערבים וסופי שבוע שאי אפשר היה להיות בהם עם הבן ועם בת הזוג.</p><div class="drill" onclick="go('time')">פירוט שעות ›</div></div>`}
-function closeBothCard(){let cap=capacity(),per=l1State().weekly*52/12,freed=per+3000,after=cap-10000,arr=sum(arrearsAccruedThrough('2026-12').map(x=>x.accrued)),gap=after-15000;return `<div class="card section"><h2>מה אם סוגרים את שתי ההלוואות?</h2>${detailRow('הלוואה 1 בחודש (ממוצע)',per)}${detailRow('הלוואה 2 בחודש',3000)}${detailRow('מתפנה בחודש',freed)}${detailRow('ממוצע פנוי היום',cap)}${detailRow('פנוי אחרי מעסיק קודם (בלי הלוואות)',after)}${detailRow('תוספת פיגורים בחודש',15000)}<div class="row"><b>${gap>=0?'עודף חודשי לפיגורים קיימים':'עדיין חסר בחודש'}</b><b class="${gap>=0?'greenTxt':'redTxt'}">${fmt(Math.abs(gap))}</b></div>${gap>0?detailRow('חודשים לסגירת פיגורים מצטברים ('+fmt(arr)+')',Math.ceil(arr/gap)).replace('₪','')+'':''}<p class="muted tiny">כלי חישוב בלבד, לא המלצה. הסכום לפני סגירה בפועל, ריבית או עמלות.</p></div>`}
+function closeBothCard(){let cap=capacity(),per=l1State().weekly*52/12,freed=per+3000,after=cap-10000,arr=sum(arrearsAccruedThrough('2026-12').map(x=>x.accrued)),gap=after-15000;return `<div class="card section"><h2>מה אם סוגרים את שתי ההלוואות?</h2>${detailRow('הלוואה 1 בחודש (ממוצע)',per)}${detailRow('הלוואה 2 בחודש',3000)}${detailRow('מתפנה בחודש',freed)}${detailRow('ממוצע פנוי היום',cap)}${detailRow('פנוי אחרי הלוואה 300K (בלי שתי ההלוואות הנוספות)',after)}${detailRow('תוספת פיגורים בחודש',15000)}<div class="row"><b>${gap>=0?'עודף חודשי לפיגורים קיימים':'עדיין חסר בחודש'}</b><b class="${gap>=0?'greenTxt':'redTxt'}">${fmt(Math.abs(gap))}</b></div>${gap>0?detailRow('חודשים לסגירת פיגורים מצטברים ('+fmt(arr)+')',Math.ceil(arr/gap)).replace('₪','')+'':''}<p class="muted tiny">כלי חישוב בלבד, לא המלצה. הסכום לפני סגירה בפועל, ריבית או עמלות.</p></div>`}
 const _rs=renderSim;renderSim=function(){_rs();$('#sim').insertAdjacentHTML('beforeend',closeBothCard())};
 // sync with Google Sheets through Apps Script (leave API_URL empty = local only)
 const API_URL='https://script.google.com/macros/s/AKfycbwKSk8iIbXX0BROkAW98k6oaLWKZH9I2EL2354y0e3F3SjXQ9zVmLV_IqHSfPrCcKKgKw/exec';const SYNC=['aviTestEntries','aviPaid','aviL1','aviArrearsAllocations'];let TOKEN=sessionStorage.getItem('aviTok')||'',_t;
@@ -323,244 +180,10 @@ async function checkToken(t){try{let r=await fetch(API_URL,{method:'POST',header
 $('#loginGo').onclick=async()=>{let t=$('#codeInput').value;if(await checkToken(t)){TOKEN=t;sessionStorage.setItem('aviTok',t);$('#loginModal').classList.remove('show');setAdmin(true)}else $('#loginErr').textContent='קוד שגוי'};
 $('#codeInput').removeAttribute('inputmode');pullState();
 function supportCard2(){return supportCard()}
-</script>
-<script id="visual-render-v4">
-(function(){
- window.renderStatus=function(){
-  let c=calc(month),w=workCalc(month);
-  $('#status').innerHTML=`<div class="hero"><span class="badge">📊 דשבורד פיננסי</span><h1>המצב שלי</h1><p class="muted">תמונה חודשית מלאה. כל מספר משמעותי נפתח להסבר ולפירוט.</p></div>${monthPicker()}${visualDashboardHeader(c)}${visualKpiStrip(c)}${visualAnalytics(c)}<div class="dashboardGrid section"><div class="dashboardPanel"><h2>לאן הכסף הולך?</h2>${moneyBreakdown(month)}<div class="drillHint"><span>קטגוריה ← תנועות ← תאריכים</span></div></div><div class="dashboardPanel"><h2>המחיר בזמן</h2><div class="grid">${card('סה״כ',w.mainKnown?w.total+' ש׳':'חסר נתון','',`go('time')`)}${card('עבודה ראשית',w.mainKnown?w.mainHours+' ש׳':'חסר נתון','',`go('time')`)}${card('משלוחים',w.deliveryHours+' ש׳','',`go('time')`)}</div><div class="drillHint"><span>פתח שעות וימי עבודה</span></div></div></div>`;
-  if(lang!=='he')translateDynamic();
- };
- function publicPressure(c){
- let gap=c.income-c.expense;
- let msg=gap>=0?'לפי הנתונים הקיימים נשאר מרווח חודשי לפני פיגורים והשלמות.':'לפי הנתונים הקיימים, ההכנסה אינה מכסה את כל ההוצאות והחיובים של החודש עוד לפני השלמת פיגורים.';
- return `<div class="pressureCard">
-   <h2>למה קשה כרגע להוריד את הקרן?</h2>
-   <p>המטרה היא לא רק לראות כמה חוב נשאר, אלא להבין מה חונק את התזרים לפני שכסף בכלל מגיע לקרן.</p>
-   <div class="pressureFlow">
-    <div class="click" onclick="openDetail('income','${month}')"><small>נכנס החודש</small><b class="greenTxt">${fmt(c.income)}</b></div>
-    <div class="click" onclick="openDetail('expense','${month}')"><small>יצא + נדרש</small><b class="redTxt">${fmt(c.expense)}</b></div>
-    <div class="click" onclick="openDetail('balance','${month}')"><small>פער לפני פיגורים</small><b class="${gap>=0?'greenTxt':'redTxt'}">${fmt(gap)}</b></div>
-   </div>
-   <div class="pressureExplain">${msg} פיגורים מוצגים בנפרד ואינם מוסתרים בתוך המספר הזה. לחץ על כל נתון כדי לראות ממה הוא מורכב.</div>
- </div>`;
-}
-function publicActions(){
- return `<div class="publicActions">
-  <a class="publicAction donate" href="https://my.israelgives.org/en/fundme/RebuildTogether" target="_blank" rel="noopener">❤️ תמיכה במסע</a>
-  <a class="publicAction tiktok" href="https://www.tiktok.com/@300k.to.zero" target="_blank" rel="noopener">♪ מעקב ב־TikTok</a>
- </div>`;
-}
-window.renderHome=function(){
-  if(admin){$('#home').innerHTML=`<div class="hero"><span class="badge">🔐 מצב מנהל</span><h1>ניהול יומי</h1><p class="muted">הזנה מהירה בלי לחשוף את התמונה הפיננסית המלאה.</p></div><div class="quick"><button class="btn green" onclick="openEntry('הכנסה')">➕ הכנסה</button><button class="btn red" onclick="openEntry('הוצאה')">➖ הוצאה</button></div><div class="adminDailyBanner"><div><b>רוצה לראות את התמונה המלאה?</b><div class="muted tiny">דשבורד, חובות, פיגורים, גרפים ופירוט</div></div><button class="btn primary" onclick="go('status')">📊 המצב שלי</button></div>${todayCard()}${bankCard()}`;}
-  else{let c=calc(month),w=workCalc(month),debtNow=sum(BASE.debts.map(d=>d.balance));$('#home').innerHTML=`${viewerJourneyHero()}${publicActions()}${publicPressure(c)}
-<div class="publicSectionTitle"><div><h2>תמונת החודש</h2><small>${monthLabel(month)} • כל מספר נפתח לפירוט</small></div></div>
-<div class="publicStats">
- <div class="publicStat" onclick="openDetail('income','${month}')"><small>💰 הכנסות</small><b class="greenTxt">${fmt(c.income)}</b><em>מקורות, סכומים ותאריכים</em></div>
- <div class="publicStat" onclick="openDetail('expense','${month}')"><small>💳 יציאות מתועדות</small><b class="redTxt">${fmt(c.recorded)}</b><em>קטגוריות ותנועות בפועל</em></div>
- <div class="publicStat" onclick="openDetail('obligations','${month}')"><small>📅 חיובים שוטפים</small><b>${fmt(c.due)}</b><em>מה אמור לרדת ומתי</em></div>
- <div class="publicStat" onclick="renderArrears();go('arrears')"><small>⚠️ פיגורים</small><b>${fmt(c.arrearsAdd)}</b><em>הצטברות והשלמות</em></div>
-</div>
-<div class="publicTwo">
- <div class="publicFeature" onclick="go('debts')"><h3>🎯 חובות פעילים</h3><div class="big redTxt">${fmt(debtNow)}</div><p>שתי הלוואות פעילות. פתח לקרן, תנאים, מועדים והיסטוריה.</p></div>
- <div class="publicFeature" onclick="go('time')"><h3>⏱ המחיר בזמן</h3><div class="big">${w.mainKnown?w.total+' ש׳':'חסר נתון'}</div><p>שעות עבודה עיקרית ומשלוחים בחודש המתועד.</p></div>
-</div>
-<div class="publicSectionTitle"><div><h2>מגמות</h2><small>הכנסות מול יציאות מתועדות</small></div></div>
-${visualAnalytics(c)}
-<div class="viewerStory"><b>רוצים להבין מספר?</b><div class="muted tiny" style="margin-top:6px">לחיצה פותחת את המקור: תנועה, קטגוריה, חוב, מועד תשלום או יום עבודה.</div></div>`;}
-  if(lang!=='he')translateDynamic();
- };
- renderAll();
-})();
-</script>
 
-<script id="drilldown-render-v5">
-window.openDebt=function(i){
- let d=BASE.debts[i]; if(!d)return;
- let rows='';
- if(i===0){
-  let ds=debtSchedule1();
-  rows=ds.map((x,n)=>`<div class="row"><div><b>${x.toLocaleDateString('he-IL')}</b><small>מועד ${n+1} • התחייבות • חסר אישור תשלום</small></div><b>${fmt(1500)}</b></div>`).join('');
- }else{
-  rows=['2026-09-10','2026-10-10','2026-11-10','2026-12-10'].map((x,n)=>`<div class="row"><div><b>${x}</b><small>מועד ${n+1} • התחייבות • חסר אישור תשלום</small></div><b>${fmt(3000)}</b></div>`).join('');
- }
- $('#detail').innerHTML=`<div class="hero"><button class="btn" onclick="go('debts')">← חזרה לחובות</button><h1>${d.name||('הלוואה '+(i+1))}</h1><p class="muted">פירוט קרן, תנאים ומועדי תשלום. תשלום לא מסומן כשולם בלי תנועה מתועדת.</p></div>
- <div class="detailHeader"><span class="statusPill">חוב פעיל</span><div class="detailMeta"><div><small>קרן בתחילת הדרך</small><b>${fmt(d.principal||30000)}</b></div><div><small>יתרת קרן</small><b>${fmt(d.balance)}</b></div><div><small>תחילת מעקב</small><b>${i===0?'01/09/2026':'חסר נתון'}</b></div><div><small>תשלום מתוכנן</small><b>${i===0?'₪1,500 בכל יום שלישי':'₪3,000 בחודש'}</b></div></div></div>
- ${i===0?`<div class="note">בכל ירידה של ₪1,000 מהקרן, התשלום השבועי יורד ב־₪50. תשלום רגיל אינו מפחית את הקרן אלא אם נרשם במפורש כתשלום קרן.</div>`:''}
- <div class="section"><h2>לוח מועדים</h2><div class="list">${rows}</div></div>
- <div class="note">סטטוסים אפשריים: שולם בפועל / התחייבות / פיגור / חסר מידע.</div>`;
- go('detail')
-};
-</script>
-
-<script id="language-v5">
-(function(){
- const MONTHS_EN={'ינואר':'January','פברואר':'February','מרץ':'March','אפריל':'April','מאי':'May','יוני':'June','יולי':'July','אוגוסט':'August','ספטמבר':'September','אוקטובר':'October','נובמבר':'November','דצמבר':'December'};
- const MONTHS_RU={'ינואר':'Январь','פברואר':'Февраль','מרץ':'Март','אפריל':'Апрель','מאי':'Май','יוני':'Июнь','יולי':'Июль','אוגוסט':'Август','ספטמבר':'Сентябрь','אוקטובר':'Октябрь','נובמבר':'Ноябрь','דצמבר':'Декабрь'};
- const PH={
-  en:{
-   'המצב שלי':'My status','תמונת החודש':'Monthly overview','הכנסות':'Income','יציאות מתועדות':'Recorded outflows','חיובים שוטפים':'Current obligations','פיגורים':'Arrears',
-   'מגמות וניתוח':'Trends & analysis','הכנסות מול יציאות':'Income vs outflows','חובות והתחייבויות':'Debts & obligations','לאן הכסף הולך?':'Where does the money go?',
-   'המחיר בזמן':'The cost in time','מצב והתקדמות':'Status & progress','עבודה עיקרית':'Main job','עבודה נוספת':'Second job','התקדמות אמיתית':'Real progress',
-   'הבסיס החודשי':'Monthly base','משלוחים והכנסה נוספת':'Deliveries and extra income','כל תשלום וכל חודש מתועדים':'Every payment and month is documented',
-   'מסע אמיתי לצמצום התחייבויות ולבניית עתיד כלכלי יציב יותר. כאן אפשר לעקוב אחרי ההתקדמות, העבודה והמספרים שמאחורי הדרך.':'A real journey to reduce obligations and build a more stable financial future. Follow the progress, the work, and the numbers behind the journey.',
-   'מקורות, סכומים ותאריכים':'Sources, amounts and dates','קטגוריות ותנועות בפועל':'Categories and recorded transactions','מה אמור לרדת ומתי':'What is due and when','הצטברות והשלמות לפי חודש':'Accumulation and catch-up by month',
-   'לחץ על כל כרטיס לפירוט':'Tap any card for details','אותו קנה מידה • לחיצה על חודש משנה את התצוגה':'Same scale • tap a month to change the view',
-   'לחץ על חודש לפירוט':'Tap a month for details','קרן, תנאים, מועדים והיסטוריה':'Principal, terms, dates and history','קטגוריה ← תנועות ← תאריכים':'Category ← transactions ← dates',
-   'פתח שעות וימי עבודה':'Open work hours and days','ניהול יומי':'Daily management','מצב מנהל':'Admin mode','הזנה מהירה בלי לחשוף את התמונה הפיננסית המלאה.':'Quick entry without exposing the full financial picture.',
-   'רוצה לראות את התמונה המלאה?':'Want the full picture?','דשבורד, חובות, פיגורים, גרפים ופירוט':'Dashboard, debts, arrears, charts and details',
-   'הכנסה':'Income','הוצאה':'Expense','חובות':'Debts','היסטוריה':'History','סימולציות':'Simulations','הזמן':'Time','ראשי':'Home','מצב':'Status',
-   'כניסת מנהל':'Admin login','מצב צפייה':'Viewer mode','קוד שגוי':'Wrong password','סיסמה שגויה':'Wrong password','ביטול':'Cancel','כניסה':'Login','חזרה לחובות':'Back to debts',
-   'חוב פעיל':'Active debt','קרן בתחילת הדרך':'Starting principal','יתרת קרן':'Current principal','תחילת מעקב':'Tracking start','תשלום מתוכנן':'Scheduled payment','לוח מועדים':'Payment schedule',
-   'התחייבות':'Obligation','חסר אישור תשלום':'Payment confirmation missing','חסר נתון':'Missing data','שולם בפועל':'Paid','פיגור':'Arrears','חסר מידע':'Missing information',
-   'רוצים להבין מספר?':'Want to understand a number?','כל כרטיס נפתח לפירוט: מקור הכנסה, קטגוריית הוצאה, תנאי חוב, מועדי תשלום והיסטוריה.':'Every card opens to details: income source, expense category, debt terms, payment dates and history.'
-  },
-  ru:{
-   'המצב שלי':'Мой статус','תמונת החודש':'Обзор месяца','הכנסות':'Доходы','יציאות מתועדות':'Учтённые расходы','חיובים שוטפים':'Текущие обязательства','פיגורים':'Задолженность',
-   'מגמות וניתוח':'Тренды и анализ','הכנסות מול יציאות':'Доходы и расходы','חובות והתחייבויות':'Долги и обязательства','לאן הכסף הולך?':'Куда уходят деньги?',
-   'המחיר בזמן':'Цена во времени','מצב והתקדמות':'Статус и прогресс','עבודה עיקרית':'Основная работа','עבודה נוספת':'Вторая работа','התקדמות אמיתית':'Реальный прогресс',
-   'הבסיס החודשי':'Месячная база','משלוחים והכנסה נוספת':'Доставка и дополнительный доход','כל תשלום וכל חודש מתועדים':'Каждый платёж и месяц фиксируются',
-   'מסע אמיתי לצמצום התחייבויות ולבניית עתיד כלכלי יציב יותר. כאן אפשר לעקוב אחרי ההתקדמות, העבודה והמספרים שמאחורי הדרך.':'Реальный путь к сокращению обязательств и более стабильному финансовому будущему. Здесь видны прогресс, работа и цифры этого пути.',
-   'מקורות, סכומים ותאריכים':'Источники, суммы и даты','קטגוריות ותנועות בפועל':'Категории и учтённые операции','מה אמור לרדת ומתי':'Что и когда нужно оплатить','הצטברות והשלמות לפי חודש':'Накопление и погашение по месяцам',
-   'לחץ על כל כרטיס לפירוט':'Нажмите на карточку для деталей','אותו קנה מידה • לחיצה על חודש משנה את התצוגה':'Один масштаб • нажмите месяц для просмотра',
-   'לחץ על חודש לפירוט':'Нажмите месяц для деталей','קרן, תנאים, מועדים והיסטוריה':'Основной долг, условия, даты и история','קטגוריה ← תנועות ← תאריכים':'Категория ← операции ← даты',
-   'פתח שעות וימי עבודה':'Открыть часы и рабочие дни','ניהול יומי':'Ежедневное управление','מצב מנהל':'Режим администратора','הזנה מהירה בלי לחשוף את התמונה הפיננסית המלאה.':'Быстрый ввод без показа полной финансовой картины.',
-   'רוצה לראות את התמונה המלאה?':'Хотите увидеть полную картину?','דשבורד, חובות, פיגורים, גרפים ופירוט':'Панель, долги, задолженность, графики и детали',
-   'הכנסה':'Доход','הוצאה':'Расход','חובות':'Долги','היסטוריה':'История','סימולציות':'Сценарии','הזמן':'Время','ראשי':'Главная','מצב':'Статус',
-   'כניסת מנהל':'Вход администратора','מצב צפייה':'Режим просмотра','קוד שגוי':'Неверный пароль','סיסמה שגויה':'Неверный пароль','ביטול':'Отмена','כניסה':'Войти','חזרה לחובות':'Назад к долгам',
-   'חוב פעיל':'Активный долг','קרן בתחילת הדרך':'Начальный основной долг','יתרת קרן':'Текущий основной долг','תחילת מעקב':'Начало учёта','תשלום מתוכנן':'Плановый платёж','לוח מועדים':'График платежей',
-   'התחייבות':'Обязательство','חסר אישור תשלום':'Нет подтверждения оплаты','חסר נתון':'Нет данных','שולם בפועל':'Оплачено','פיגור':'Задолженность','חסר מידע':'Нет информации',
-   'רוצים להבין מספר?':'Хотите понять цифру?','כל כרטיס נפתח לפירוט: מקור הכנסה, קטגוריית הוצאה, תנאי חוב, מועדי תשלום והיסטוריה.':'Каждая карточка открывает детали: источник дохода, категорию расхода, условия долга, даты платежей и историю.'
-  }
- };
- Object.assign(PH.en,{"מסע אמיתי לצמצום התחייבויות ולבניית עתיד כלכלי יציב יותר. כאן אפשר לעקוב אחרי ההתקדמות, העבודה והמספרים שמאחורי הדרך.": "A real journey to reduce obligations and build a more stable financial future. Follow the progress, the work, and the numbers behind the journey.", "תמונה חודשית מלאה. כל מספר משמעותי נפתח להסבר ולפירוט.": "A complete monthly view. Every important number opens to an explanation and details.", "תוצאת תזרים מתועד • לחץ לפירוט מלא": "Recorded cash-flow result • tap for full details", "הכנסות, יציאות, חיובים ופיגורים": "Income, outflows, obligations and arrears", "מדד המחשה מתוך התנועות המתועדות": "Illustrative indicator based on recorded transactions", "קרן פעילה • כל חוב נפתח ללוח תשלומים": "Active principal • open each debt for its payment schedule", "קישור יתווסף בהמשך": "Link will be added later", "תמיכה במסע": "Support the journey", "דרך": "progress", "תצוגת צופה": "Viewer mode", "תמונה חודשית": "Monthly picture"});
- Object.assign(PH.ru,{"מסע אמיתי לצמצום התחייבויות ולבניית עתיד כלכלי יציב יותר. כאן אפשר לעקוב אחרי ההתקדמות, העבודה והמספרים שמאחורי הדרך.": "Реальный путь к сокращению обязательств и более стабильному финансовому будущему. Здесь можно следить за прогрессом, работой и цифрами.", "תמונה חודשית מלאה. כל מספר משמעותי נפתח להסבר ולפירוט.": "Полная картина месяца. Каждая важная цифра открывается с объяснением и деталями.", "תוצאת תזרים מתועד • לחץ לפירוט מלא": "Результат учтённого денежного потока • нажмите для деталей", "הכנסות, יציאות, חיובים ופיגורים": "Доходы, расходы, обязательства и задолженность", "מדד המחשה מתוך התנועות המתועדות": "Иллюстративный показатель по учтённым операциям", "קרן פעילה • כל חוב נפתח ללוח תשלומים": "Активный основной долг • каждый долг открывает график платежей", "קישור יתווסף בהמשך": "Ссылка будет добавлена позже", "תמיכה במסע": "Поддержать путь", "דרך": "прогресс", "תצוגת צופה": "Режим просмотра", "תמונה חודשית": "Картина месяца"});
- Object.assign(PH.en,{
- "למה קשה כרגע להוריד את הקרן?":"Why is it hard to reduce the principal right now?",
- "המטרה היא לא רק לראות כמה חוב נשאר, אלא להבין מה חונק את התזרים לפני שכסף בכלל מגיע לקרן.":"The goal is not only to see how much debt remains, but to understand what squeezes cash flow before money can reach the principal.",
- "נכנס החודש":"Income this month","יצא + נדרש":"Paid + due","פער לפני פיגורים":"Gap before arrears",
- "לפי הנתונים הקיימים נשאר מרווח חודשי לפני פיגורים והשלמות.":"Based on the available data, a monthly margin remains before arrears and catch-up payments.",
- "לפי הנתונים הקיימים, ההכנסה אינה מכסה את כל ההוצאות והחיובים של החודש עוד לפני השלמת פיגורים.":"Based on the available data, income does not cover all monthly outflows and obligations even before arrears catch-up.",
- "פיגורים מוצגים בנפרד ואינם מוסתרים בתוך המספר הזה. לחץ על כל נתון כדי לראות ממה הוא מורכב.":"Arrears are shown separately and are not hidden in this figure. Tap any number to see what it contains.",
- "תמונת החודש":"Monthly overview","כל מספר נפתח לפירוט":"Every number opens to details","יציאות מתועדות":"Recorded outflows",
- "חובות פעילים":"Active debts","שתי הלוואות פעילות. פתח לקרן, תנאים, מועדים והיסטוריה.":"Two active loans. Open for principal, terms, dates and history.",
- "שעות עבודה עיקרית ומשלוחים בחודש המתועד.":"Main-job and delivery hours in the recorded month.","מגמות":"Trends","הכנסות מול יציאות מתועדות":"Income vs recorded outflows",
- "לחיצה פותחת את המקור: תנועה, קטגוריה, חוב, מועד תשלום או יום עבודה.":"Tap to open the source: transaction, category, debt, payment date or workday.",
- "מעקב ב־TikTok":"Follow on TikTok","תמיכה במסע":"Support the journey","התקדמות בחובות הפעילים המתועדים":"Progress on recorded active debts",
- "נותרו":"remaining","עדיין לא תועדה ירידה מהקרן":"No principal reduction has been recorded yet","לחץ לפירוט החובות":"Tap for debt details"
- });
- Object.assign(PH.ru,{
- "למה קשה כרגע להוריד את הקרן?":"Почему сейчас трудно уменьшать основной долг?",
- "המטרה היא לא רק לראות כמה חוב נשאר, אלא להבין מה חונק את התזרים לפני שכסף בכלל מגיע לקרן.":"Цель — не только видеть остаток долга, но и понимать, что сжимает денежный поток до того, как деньги доходят до основного долга.",
- "נכנס החודש":"Доход за месяц","יצא + נדרש":"Оплачено + требуется","פער לפני פיגורים":"Разрыв до задолженности",
- "לפי הנתונים הקיימים נשאר מרווח חודשי לפני פיגורים והשלמות.":"По имеющимся данным остаётся месячный запас до погашения задолженности.",
- "לפי הנתונים הקיימים, ההכנסה אינה מכסה את כל ההוצאות והחיובים של החודש עוד לפני השלמת פיגורים.":"По имеющимся данным доход не покрывает все расходы и обязательства месяца ещё до погашения задолженности.",
- "פיגורים מוצגים בנפרד ואינם מוסתרים בתוך המספר הזה. לחץ על כל נתון כדי לראות ממה הוא מורכב.":"Задолженность показана отдельно и не скрыта в этой цифре. Нажмите на любое значение, чтобы увидеть состав.",
- "תמונת החודש":"Обзор месяца","כל מספר נפתח לפירוט":"Каждая цифра открывает детали","יציאות מתועדות":"Учтённые расходы",
- "חובות פעילים":"Активные долги","שתי הלוואות פעילות. פתח לקרן, תנאים, מועדים והיסטוריה.":"Два активных займа. Откройте основной долг, условия, даты и историю.",
- "שעות עבודה עיקרית ומשלוחים בחודש המתועד.":"Часы основной работы и доставки за учтённый месяц.","מגמות":"Тренды","הכנסות מול יציאות מתועדות":"Доходы и учтённые расходы",
- "לחיצה פותחת את המקור: תנועה, קטגוריה, חוב, מועד תשלום או יום עבודה.":"Нажатие открывает источник: операцию, категорию, долг, дату платежа или рабочий день.",
- "מעקב ב־TikTok":"Следить в TikTok","תמיכה במסע":"Поддержать путь","התקדמות בחובות הפעילים המתועדים":"Прогресс по учтённым активным долгам",
- "נותרו":"осталось","עדיין לא תועדה ירידה מהקרן":"Снижение основного долга пока не зафиксировано","לחץ לפירוט החובות":"Нажмите для деталей долгов"
- });
- function replaceText(s,map){
-   if(!s||!s.trim())return s;
-   let out=s;
-   Object.keys(map).sort((a,b)=>b.length-a.length).forEach(k=>{out=out.split(k).join(map[k])});
-   let mm=lang==='en'?MONTHS_EN:MONTHS_RU;
-   Object.keys(mm).forEach(k=>{out=out.split(k).join(mm[k])});
-   return out;
- }
- window.applyFullLanguage=function(){
-   document.documentElement.lang=lang==='he'?'he':lang;
-   document.documentElement.dir=lang==='he'?'rtl':'ltr';
-   document.body.dir=lang==='he'?'rtl':'ltr';
-   if(lang==='he')return;
-   let map=PH[lang]||{};
-   let walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-   let nodes=[]; while(walker.nextNode())nodes.push(walker.currentNode);
-   nodes.forEach(n=>{if(n.parentElement&&['SCRIPT','STYLE'].includes(n.parentElement.tagName))return;n.nodeValue=replaceText(n.nodeValue,map)});
- }
- const oldRenderAll=window.renderAll;
- window.renderAll=function(){oldRenderAll();setTimeout(applyFullLanguage,0)};
- const oldGo=window.go;
- window.go=function(p){oldGo(p);setTimeout(applyFullLanguage,0)};
- setTimeout(applyFullLanguage,0);
-})();
-</script>
-
-<script id="permissions-v5">
-(function(){
- const realOpenEntry=window.openEntry;
- window.openEntry=function(type){
-   if(!admin){alert(lang==='en'?'Viewer mode is read-only':lang==='ru'?'Режим просмотра — только чтение':'מצב צפייה הוא לקריאה בלבד');return}
-   return realOpenEntry(type);
- };
- const realSaveEntry=window.saveEntry;
- window.saveEntry=function(){
-   if(!admin){return}
-   return realSaveEntry();
- };
- function enforceViewer(){
-   document.body.classList.toggle('viewerOnly',!admin);
-   document.querySelectorAll('[data-admin-only]').forEach(el=>el.style.display=admin?'':'none');
- }
- const oldSetAdmin=window.setAdmin;
- window.setAdmin=function(v){oldSetAdmin(v);enforceViewer()};
- const oldRenderAll2=window.renderAll;
- window.renderAll=function(){oldRenderAll2();enforceViewer()};
- enforceViewer();
-})();
-</script>
-<style id="permissions-v5-css">
-body.viewerOnly .adminOnly,body.viewerOnly [data-admin-only]{display:none!important}
-</style>
-<style id="final-mobile-safety">
-@media(max-width:700px){.dashboardGrid{display:block}.dashboardPanel{margin-bottom:14px;height:auto!important;min-height:0!important;overflow:hidden}.vchart{height:190px!important;margin-bottom:8px}.vpair{height:130px!important}.section{clear:both}.publicStats{align-items:stretch}.publicStat{height:auto!important}.app{padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}}
-.nav{z-index:100}.modal{z-index:200}
-</style>
-\n<script id="language-normalizer-v1">
-(function(){
- const MAP={
-  en:{
-   'המחיר בזמן':'The cost in time','כמה שעות עבודה הושקעו בתקופה שבה עבדת בעבודה הראשית ובמשלוחים.':'How many work hours were invested while working the main job and deliveries.',
-   'עבודה ראשית + משלוחים':'Main job + deliveries','סה״כ ספט׳–נוב׳':'Total Sep–Nov','פירוט':'Details','עבודה ראשית 06:00–17:00':'Main job 06:00–17:00','(לפי לוח העבודה הידוע)':'(based on the known work schedule)','משלוחים':'Deliveries','סה״כ':'Total','פירוט ימי עבודה ›':'Workday details ›',
-   'ימי משלוחים:':'Delivery days:','ביום א׳–ה׳ עם משלוחים:':'Sun–Thu with deliveries:','שעות רצופות משעה 06:00 עד 00:00':'continuous hours from 06:00 to 00:00','שישי/שבת:':'Fri/Sat:','שעות':'hours','שעה':'hour','ש׳':'h',
-   'החישוב משתמש בימי המשלוחים שכבר קיימים. העבודה הראשית מחושבת א׳–ה׳, 06:00–17:00, לפי הכלל שמסרת.':'The calculation uses the delivery days already recorded. The main job is calculated Sun–Thu, 06:00–17:00, using the schedule provided.',
-   'בנק שעות —':'Hours bank —','עבודה ראשית א׳–ה׳ 06:00–17:00. ביום א׳–ה׳ שבו יש משלוחים: ממשיכים ישירות 17:00–00:00 — 18 שעות עבודה רצופות. שישי/שבת: משלוחים 09:00–00:00.':'Main job Sun–Thu 06:00–17:00. On delivery days, work continues 17:00–00:00 — 18 continuous work hours. Fri/Sat deliveries: 09:00–00:00.',
-   'לפי לוח העבודה הידוע · 11 שעות לכל יום א׳–ה׳':'Based on the known schedule · 11 hours per Sun–Thu workday','ימי משלוחים':'Delivery days','שתי העבודות':'Both jobs','אין ימי משלוחים מתועדים':'No recorded delivery days','חזרה':'Back',
-   'ראשי':'Home','מצב':'Status','היסטוריה':'History','חובות':'Debts','הזמן':'Time','פיגורים':'Arrears','סימולציה':'Simulation','סימולציות':'Simulations',
-   'מצב צפייה':'Viewer mode','כניסת מנהל':'Admin login','יציאה ממנהל':'Exit admin','עברית':'Hebrew','אנגלית':'English','רוסית':'Russian',
-   'ספטמבר 2026':'September 2026','אוקטובר 2026':'October 2026','נובמבר 2026':'November 2026','דצמבר 2026':'December 2026','סה״כ ספט׳–נוב׳':'Total Sep–Nov'
-  },
-  ru:{
-   'המחיר בזמן':'Цена во времени','כמה שעות עבודה הושקעו בתקופה שבה עבדת בעבודה הראשית ובמשלוחים.':'Сколько рабочих часов было вложено в период основной работы и доставок.',
-   'עבודה ראשית + משלוחים':'Основная работа + доставки','סה״כ ספט׳–נוב׳':'Итого сент.–нояб.','פירוט':'Подробности','עבודה ראשית 06:00–17:00':'Основная работа 06:00–17:00','(לפי לוח העבודה הידוע)':'(по известному рабочему графику)','משלוחים':'Доставки','סה״כ':'Итого','פירוט ימי עבודה ›':'Подробности по рабочим дням ›',
-   'ימי משלוחים:':'Дней доставок:','ביום א׳–ה׳ עם משלוחים:':'Вс–чт с доставками:','שעות רצופות משעה 06:00 עד 00:00':'часов подряд с 06:00 до 00:00','שישי/שבת:':'Пт/сб:','שעות':'часов','שעה':'час','ש׳':'ч',
-   'החישוב משתמש בימי המשלוחים שכבר קיימים. העבודה הראשית מחושבת א׳–ה׳, 06:00–17:00, לפי הכלל שמסרת.':'Расчёт использует уже записанные дни доставок. Основная работа считается вс–чт, 06:00–17:00, по указанному графику.',
-   'בנק שעות —':'Банк часов —','עבודה ראשית א׳–ה׳ 06:00–17:00. ביום א׳–ה׳ שבו יש משלוחים: ממשיכים ישירות 17:00–00:00 — 18 שעות עבודה רצופות. שישי/שבת: משלוחים 09:00–00:00.':'Основная работа вс–чт 06:00–17:00. В дни доставок работа продолжается 17:00–00:00 — 18 часов подряд. Пт/сб: доставки 09:00–00:00.',
-   'לפי לוח העבודה הידוע · 11 שעות לכל יום א׳–ה׳':'По известному графику · 11 часов за каждый рабочий день вс–чт','ימי משלוחים':'Дни доставок','שתי העבודות':'Обе работы','אין ימי משלוחים מתועדים':'Нет записанных дней доставок','חזרה':'Назад',
-   'ראשי':'Главная','מצב':'Состояние','היסטוריה':'История','חובות':'Долги','הזמן':'Время','פיגורים':'Просрочки','סימולציה':'Симуляция','סימולציות':'Симуляции',
-   'מצב צפייה':'Режим просмотра','כניסת מנהל':'Вход владельца','יציאה ממנהל':'Выйти из режима владельца','עברית':'Иврит','אנגלית':'Английский','רוסית':'Русский',
-   'ספטמבר 2026':'Сентябрь 2026','אוקטובר 2026':'Октябрь 2026','נובמבר 2026':'Ноябрь 2026','דצמבר 2026':'Декабрь 2026'
-  }
- };
- const phrases=(lang)=>Object.entries(MAP[lang]||{}).sort((a,b)=>b[0].length-a[0].length);
- function currentLang(){try{return window.lang||'he'}catch(e){return 'he'}}
- function normalizeText(root=document.body){
-   const L=currentLang(); if(L==='he') return; const pairs=phrases(L);
-   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n;
-   while(n=walker.nextNode()){
-     if(!n.nodeValue || !/[\\u0590-\\u05FF]/.test(n.nodeValue)) continue;
-     let v=n.nodeValue; for(const [a,b] of pairs) v=v.split(a).join(b); n.nodeValue=v;
-   }
-   document.documentElement.dir=L==='he'?'rtl':'ltr'; document.documentElement.lang=L;
- }
- window.normalizeLanguage=normalizeText;
- const oldRenderAll=window.renderAll; if(typeof oldRenderAll==='function') window.renderAll=function(){oldRenderAll();setTimeout(()=>normalizeText(document.body),0)};
- const oldGo=window.go; if(typeof oldGo==='function') window.go=function(id){oldGo(id);setTimeout(()=>normalizeText(document.body),0)};
- const oldOpenDetail=window.openDetail; if(typeof oldOpenDetail==='function') window.openDetail=function(){let r=oldOpenDetail.apply(this,arguments);setTimeout(()=>normalizeText(document.body),0);return r};
- const oldWork=window.openWorkDays; if(typeof oldWork==='function') window.openWorkDays=function(){let r=oldWork.apply(this,arguments);setTimeout(()=>normalizeText(document.body),0);return r};
- setTimeout(()=>normalizeText(document.body),0);
-})();
-</script>\n</body></html>
+// === VERIFIED FINANCIAL HISTORY UPDATE 2026-12-12 ===
+function verifiedMainLoanCard(){let x=BASE.mainLoan;return `<div class="card section"><h2>🎯 הלוואת 300K — ההתחייבות הראשית</h2><div class="grid">${card('סכום מקורי',fmt(x.original),'יעד הפרויקט 300K → ZERO')}${card('שולם בפועל',fmt(x.paid),x.paidCount+' תשלומים × 10,000 ₪')}${card('יתרה',fmt(x.balance),'26 תשלומים של 10,000 ₪ לפי הסכום הידוע')}${card('תשלום חודשי',fmt(x.pay),'ב־10 בכל חודש')}</div><div class="notice">מוצג לציבור כהלוואה בלבד. מקור ההתחייבות אינו מוצג.</div></div>`}
+const _renderDebtsVerified=renderDebts;renderDebts=function(){_renderDebtsVerified();let el=$('#debts');if(!el)return;let st=l1State(),scheduled=st.rows.filter(r=>new Date(r.k)<=new Date(2026,11,12)).length*1500;el.insertAdjacentHTML('afterbegin',verifiedMainLoanCard());let first=el.querySelector('.hero');if(first)first.insertAdjacentHTML('afterend',`<div class="grid"><div class="card click" onclick="openDebt(0)"><h3>הלוואה 1 — עומדת</h3><div class="num">${fmt(30000)}</div><div class="muted tiny">התחלה 23/06/2026 • ${fmt(scheduled)} לפי לוח עד 12/12 • הקרן לא ירדה</div></div><div class="card click" onclick="openDebt(1)"><h3>הלוואה 2</h3><div class="num">${fmt(30000)}</div><div class="muted tiny">נלקחה באוגוסט 2026 • 3,000 ₪ בחודש • תאריך מדויק להשלמה</div></div></div>`)};
+const _openDebtVerified=openDebt;openDebt=function(i){_openDebtVerified(i);if(i===0){let el=$('#detail'),st=l1State(),scheduled=st.rows.filter(r=>new Date(r.k)<=new Date(2026,11,12)).length*1500;if(el){let hero=el.querySelector('.hero');if(hero)hero.insertAdjacentHTML('afterend',`<div class="notice"><b>היסטוריה מאומתת:</b> ההלוואה התחילה ב־23/06/2026. עד 12/12 היו 25 מועדי שלישי = ${fmt(scheduled)} לפי לוח התשלומים. לפחות ${fmt(30000)} כבר אומתו כתשלומים עד תחילת נובמבר; תשלומים מאוחרים יותר יוגדרו "שולם בפועל" רק לאחר אימות. למרות התשלומים, יתרת הקרן עדיין ${fmt(30000)}.</div>`)}}};
+const _renderArrearsVerified=renderArrears;renderArrears=function(){_renderArrearsVerified();let el=$('#arrears');if(!el)return;let rows=arrearsAccruedThrough(month),info={'מזונות':'התחלה: יוני 2026 • 2,000 ₪ לחודש','חדלות פירעון':'התחלה: יוני 2026 • 2,500 ₪ לחודש','בית / משק משותף':'התחלה: יולי 2026 • 5,000 ₪ לחודש','רכב':'התחלה: יולי 2026 • 3,000 ₪ לחודש','הלוואת אח':'התחלה: אוגוסט 2026 • 2,500 ₪ לחודש'};let cards=el.querySelectorAll('.section.list .card');rows.forEach((x,i)=>{if(cards[i])cards[i].insertAdjacentHTML('beforeend',`<div class="muted tiny" style="margin-top:8px">${info[x.name]} • הצטברות ברוטו עד ${monthLabel(month)}: ${fmt(x.accrued)}. יתרה סופית תיקבע לאחר שיוך התשלומים שבוצעו.</div>`)});let n=el.querySelector('.notice');if(n)n.textContent='פיגורים מחושבים לפי תאריך ההתחלה של כל סעיף: מזונות וחדלות מיוני, בית ורכב מיולי, הלוואת אח מאוגוסט. הסכומים הם הצטברות ברוטו לפני שיוך מלא של תשלומים בפועל.'};
+</script></body></html>
