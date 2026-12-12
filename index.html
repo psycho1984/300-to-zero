@@ -77,28 +77,37 @@ input,select,button{font-size:16px}
 }
 </style>
 
-<style id="final-polish-v7">
-.controlsTop{justify-content:flex-start;align-items:center;margin:2px 0 8px}
-.controlsTop .actions{width:100%;justify-content:flex-start;gap:7px}
-.controlsTop .actions .btn,.controlsTop .actions .badge{border-radius:999px;padding:8px 11px;font-size:12px}
-#home .journeyHero{margin-top:8px}
-.journeyHero{box-shadow:0 18px 45px #0004}
-.journeyCopy{font-size:15px}
-.storyTile{transition:border-color .15s ease,transform .15s ease}
-@media(max-width:430px){
- .controlsTop{margin-top:0;margin-bottom:7px}
- .controlsTop .actions{display:grid;grid-template-columns:auto auto 1fr;gap:6px}
- .controlsTop .actions .btn,.controlsTop .actions .badge{padding:8px 9px;font-size:11px;text-align:center}
- .controlsTop #adminBtn{width:100%}
- .journeyHero{padding:17px 15px;border-radius:23px}
- .journeyBrand{font-size:42px;text-align:center}
- .journeyTag{text-align:center;font-size:11px;letter-spacing:.07em}
- .journeyCopy{text-align:center;font-size:14px;line-height:1.65;margin-top:18px}
- .storyTile{padding:12px 14px}
-}
+<style id="release-home-v8">
+.top{justify-content:flex-start;margin-bottom:10px}.top .actions{width:100%;justify-content:flex-start}
+.publicJourney{background:linear-gradient(145deg,#0d2a47,#0a1b2d);border:1px solid #315d80;border-radius:26px;padding:22px 18px;margin:8px 0 16px;box-shadow:0 20px 50px #0005;overflow:hidden;position:relative}
+.publicJourney:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#f7b91c18;right:-80px;bottom:-100px;filter:blur(4px)}
+.publicBrand{font-size:46px;line-height:1;font-weight:950;letter-spacing:-2px;text-align:center;direction:ltr}.publicBrand span{color:#f7b91c}
+.publicTag{text-align:center;letter-spacing:.13em;font-size:11px;color:#b8c8d7;margin-top:10px}
+.publicIntro{text-align:center;max-width:620px;margin:20px auto 0;color:#e2ebf3;line-height:1.7;font-size:15px}
+.publicProgress{margin-top:20px;background:#071725aa;border:1px solid #284d6a;border-radius:18px;padding:15px;position:relative;z-index:1}
+.publicProgressHead{display:flex;justify-content:space-between;align-items:end;gap:12px}.publicProgressHead b{font-size:18px}.publicProgressHead strong{font-size:24px}
+.publicProgressBar{height:10px;background:#17344d;border-radius:99px;overflow:hidden;margin:12px 0 8px}.publicProgressBar i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#f7b91c);border-radius:99px}
+.publicStats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0 18px}
+.publicStat{background:#0b2035;border:1px solid #23445f;border-radius:17px;padding:13px;min-height:92px;cursor:pointer}.publicStat small{display:block;color:#91a7ba;font-size:11px}.publicStat b{display:block;font-size:20px;margin-top:8px}.publicStat em{display:block;color:#8ea3b5;font-style:normal;font-size:10px;margin-top:5px}
+.publicSectionTitle{display:flex;justify-content:space-between;align-items:end;margin:20px 2px 10px}.publicSectionTitle h2{margin:0;font-size:19px}.publicSectionTitle small{color:#8ea3b5}
+.publicTwo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.publicFeature{background:#0b2035;border:1px solid #23445f;border-radius:18px;padding:16px;cursor:pointer}.publicFeature h3{margin:0 0 8px;font-size:16px}.publicFeature .big{font-size:25px;font-weight:900}.publicFeature p{margin:7px 0 0;color:#91a7ba;font-size:11px;line-height:1.5}
+@media(max-width:600px){.publicStats{grid-template-columns:1fr 1fr}.publicTwo{grid-template-columns:1fr}.publicBrand{font-size:43px}.publicJourney{padding:20px 15px}.publicProgressHead strong{font-size:20px}}
+</style>
+
+<style id="public-social-v9">
+.publicActions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}
+.publicAction{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border-radius:15px;text-decoration:none;font-weight:850;border:1px solid #315673;color:#fff;background:#102a43}
+.publicAction.donate{background:linear-gradient(135deg,#f7b91c,#e99a0c);color:#102033;border-color:#f7c84d}
+.publicAction.tiktok{background:#111827;border-color:#334155}
+.pressureCard{background:linear-gradient(145deg,#13243a,#0b1b2c);border:1px solid #34536e;border-radius:20px;padding:17px;margin:12px 0 18px}
+.pressureCard h2{margin:0 0 6px;font-size:19px}.pressureCard>p{margin:0;color:#9db0c0;font-size:12px;line-height:1.55}
+.pressureFlow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.pressureFlow>div{background:#081827;border:1px solid #29465e;border-radius:14px;padding:12px}.pressureFlow small{display:block;color:#8fa5b7;font-size:10px}.pressureFlow b{display:block;font-size:18px;margin-top:6px}
+.pressureExplain{margin-top:12px;padding:11px 12px;border-radius:13px;background:#071521;color:#c7d5e1;font-size:11px;line-height:1.55}
+@media(max-width:600px){.publicActions{grid-template-columns:1fr 1fr}.pressureFlow{grid-template-columns:1fr}.publicAction{font-size:12px;padding:0 8px}}
 </style>
 </head><body><div class="app" id="app">
-<div class="top controlsTop"><div class="actions"><button class="btn" id="langBtn">🌐 HE</button><span class="badge" id="modeBadge">👁️ מצב צפייה</span><button class="btn guestOnly" id="adminBtn" data-i="adminLogin">🔐 כניסת מנהל</button><button class="btn adminOnly" id="logoutBtn" data-i="logout">יציאה</button></div></div>
+<div class="top"><div class="actions"><button class="btn" id="langBtn">🌐 HE</button><span class="badge" id="modeBadge">👁️ מצב צפייה</span><button class="btn guestOnly" id="adminBtn" data-i="adminLogin">🔐 כניסת מנהל</button><button class="btn adminOnly" id="logoutBtn" data-i="logout">יציאה</button></div></div>
 
 <section id="home" class="page active"><div class="journeyHero staticPreview"><div class="journeyBrand">300K <span>→ ZERO</span></div><div class="journeyTag">TWO JOBS • LONG DAYS • ONE GOAL</div><div class="journeyCopy">מסע אמיתי לצמצום התחייבויות ולבניית עתיד כלכלי יציב יותר. מעקב אחר ההתקדמות, העבודה והמספרים שמאחורי הדרך.</div><div class="storyTiles"><div class="storyTile"><b>💼 עבודה עיקרית</b><small>הבסיס החודשי</small></div><div class="storyTile"><b>🚚 עבודה נוספת</b><small>משלוחים והכנסה נוספת</small></div><div class="storyTile"><b>📈 התקדמות אמיתית</b><small>כל חודש מתועד</small></div></div></div></section>
 <section id="daily" class="page"></section>
@@ -170,21 +179,19 @@ function publicLinksBlock(){
 }
 
 function viewerJourneyHero(){
- let debt=sum(BASE.debts.map(d=>d.balance)), target=300000, done=Math.max(0,target-debt), pct=Math.max(0,Math.min(100,Math.round(done/target*100)));
- return `<div class="journeyHero">
-   <div class="journeyBrand">300K <span>→ ZERO</span></div>
-   <div class="journeyTag">TWO JOBS • LONG DAYS • ONE GOAL</div>
-   <div class="journeyCopy">מסע אמיתי לצמצום התחייבויות ולבניית עתיד כלכלי יציב יותר. כאן אפשר לעקוב אחרי ההתקדמות, העבודה והמספרים שמאחורי הדרך.</div>
-   <div class="storyTiles">
-    <div class="storyTile"><b>💼 עבודה עיקרית</b><small>הבסיס החודשי</small></div>
-    <div class="storyTile"><b>🚚 עבודה נוספת</b><small>משלוחים והכנסה נוספת</small></div>
-    <div class="storyTile"><b>📈 התקדמות אמיתית</b><small>כל תשלום וכל חודש מתועדים</small></div>
+ let debtNow=sum(BASE.debts.map(d=>d.balance)),debtStart=sum(BASE.debts.map(d=>d.principal||d.balance));
+ let paid=Math.max(0,debtStart-debtNow),pct=debtStart?Math.round(paid/debtStart*100):0;
+ return `<div class="publicJourney">
+   <div class="publicBrand">300K <span>→ ZERO</span></div>
+   <div class="publicTag">TWO JOBS • LONG DAYS • ONE GOAL</div>
+   <div class="publicIntro">מסע אמיתי לצמצום התחייבויות ולבניית עתיד כלכלי יציב יותר. כאן אפשר לראות את ההתקדמות, הכסף שנכנס ויוצא, החובות והמחיר בזמן — על בסיס הנתונים המתועדים.</div>
+   <div class="publicProgress click" onclick="go('debts')">
+     <div class="publicProgressHead"><div><small class="muted">התקדמות בחובות הפעילים המתועדים</small><b>${fmt(debtNow)} נותרו</b></div><strong>${pct}%</strong></div>
+     <div class="publicProgressBar"><i style="width:${Math.max(1,pct)}%"></i></div>
+     <small class="muted">${paid>0?fmt(paid)+' ירדו מהקרן':'עדיין לא תועדה ירידה מהקרן'} • לחץ לפירוט החובות</small>
    </div>
-   <div class="progressRoad"><div class="progressRoadTop"><span>300K</span><b>${pct}% בדרך</b><span>ZERO</span></div><div class="progress"><i style="width:${pct}%"></i></div></div>
-   <div class="journeyActions"><button class="btn primary" onclick="go('status')">📊 מצב והתקדמות</button><button class="btn ghost" onclick="go('time')">⏱ המחיר בזמן</button></div>
  </div>`;
 }
-
 function visualDashboardHeader(c){
  let health=c.income>0?Math.max(0,Math.min(100,Math.round((c.income-Math.min(c.recorded,c.income))/c.income*100))):0;
  return `<div class="visualHeroGrid"><div class="visualBalance click" onclick="openDetail('balance','${month}')"><div class="muted tiny">תמונת מצב חודשית • ${monthLabel(month)}</div><h2 style="margin:8px 0">המצב שלי</h2><div class="num ${c.knownCashNet>=0?'greenTxt':'redTxt'}">${fmt(c.knownCashNet)}</div><div class="muted tiny">תוצאת תזרים מתועד • לחץ לפירוט מלא</div><div class="drillHint"><span>הכנסות, יציאות, חיובים ופיגורים</span></div></div><div class="dashboardPanel"><div class="visualGauge" style="background:conic-gradient(#35d48f 0 ${health}%,#173550 ${health}% 100%)"><div><b>${health}%</b><small class="muted">יחס חודשי</small></div></div><div class="muted tiny" style="text-align:center;margin-top:8px">מדד המחשה מתוך התנועות המתועדות</div></div></div>`;
@@ -309,9 +316,43 @@ function supportCard2(){return supportCard()}
   $('#status').innerHTML=`<div class="hero"><span class="badge">📊 דשבורד פיננסי</span><h1>המצב שלי</h1><p class="muted">תמונה חודשית מלאה. כל מספר משמעותי נפתח להסבר ולפירוט.</p></div>${monthPicker()}${visualDashboardHeader(c)}${visualKpiStrip(c)}${visualAnalytics(c)}<div class="dashboardGrid section"><div class="dashboardPanel"><h2>לאן הכסף הולך?</h2>${moneyBreakdown(month)}<div class="drillHint"><span>קטגוריה ← תנועות ← תאריכים</span></div></div><div class="dashboardPanel"><h2>המחיר בזמן</h2><div class="grid">${card('סה״כ',w.mainKnown?w.total+' ש׳':'חסר נתון','',`go('time')`)}${card('עבודה ראשית',w.mainKnown?w.mainHours+' ש׳':'חסר נתון','',`go('time')`)}${card('משלוחים',w.deliveryHours+' ש׳','',`go('time')`)}</div><div class="drillHint"><span>פתח שעות וימי עבודה</span></div></div></div>`;
   if(lang!=='he')translateDynamic();
  };
- function renderHome(){
+ function publicPressure(c){
+ let gap=c.income-c.expense;
+ let msg=gap>=0?'לפי הנתונים הקיימים נשאר מרווח חודשי לפני פיגורים והשלמות.':'לפי הנתונים הקיימים, ההכנסה אינה מכסה את כל ההוצאות והחיובים של החודש עוד לפני השלמת פיגורים.';
+ return `<div class="pressureCard">
+   <h2>למה קשה כרגע להוריד את הקרן?</h2>
+   <p>המטרה היא לא רק לראות כמה חוב נשאר, אלא להבין מה חונק את התזרים לפני שכסף בכלל מגיע לקרן.</p>
+   <div class="pressureFlow">
+    <div class="click" onclick="openDetail('income','${month}')"><small>נכנס החודש</small><b class="greenTxt">${fmt(c.income)}</b></div>
+    <div class="click" onclick="openDetail('expense','${month}')"><small>יצא + נדרש</small><b class="redTxt">${fmt(c.expense)}</b></div>
+    <div class="click" onclick="openDetail('balance','${month}')"><small>פער לפני פיגורים</small><b class="${gap>=0?'greenTxt':'redTxt'}">${fmt(gap)}</b></div>
+   </div>
+   <div class="pressureExplain">${msg} פיגורים מוצגים בנפרד ואינם מוסתרים בתוך המספר הזה. לחץ על כל נתון כדי לראות ממה הוא מורכב.</div>
+ </div>`;
+}
+function publicActions(){
+ return `<div class="publicActions">
+  <a class="publicAction donate" href="https://my.israelgives.org/en/fundme/RebuildTogether" target="_blank" rel="noopener">❤️ תמיכה במסע</a>
+  <a class="publicAction tiktok" href="https://www.tiktok.com/@300k.to.zero" target="_blank" rel="noopener">♪ מעקב ב־TikTok</a>
+ </div>`;
+}
+function renderHome(){
   if(admin){$('#home').innerHTML=`<div class="hero"><span class="badge">🔐 מצב מנהל</span><h1>ניהול יומי</h1><p class="muted">הזנה מהירה בלי לחשוף את התמונה הפיננסית המלאה.</p></div><div class="quick"><button class="btn green" onclick="openEntry('הכנסה')">➕ הכנסה</button><button class="btn red" onclick="openEntry('הוצאה')">➖ הוצאה</button></div><div class="adminDailyBanner"><div><b>רוצה לראות את התמונה המלאה?</b><div class="muted tiny">דשבורד, חובות, פיגורים, גרפים ופירוט</div></div><button class="btn primary" onclick="go('status')">📊 המצב שלי</button></div>${todayCard()}${bankCard()}`;}
-  else{let c=calc(month);$('#home').innerHTML=`${viewerJourneyHero()}${publicLinksBlock()}${visualDashboardHeader(c)}${visualKpiStrip(c)}${visualAnalytics(c)}<div class="viewerStory"><b>רוצים להבין מספר?</b><div class="muted tiny" style="margin-top:6px">כל כרטיס נפתח לפירוט: מקור הכנסה, קטגוריית הוצאה, תנאי חוב, מועדי תשלום והיסטוריה.</div></div>`;}
+  else{let c=calc(month),w=workCalc(month),debtNow=sum(BASE.debts.map(d=>d.balance));$('#home').innerHTML=`${viewerJourneyHero()}${publicActions()}${publicPressure(c)}
+<div class="publicSectionTitle"><div><h2>תמונת החודש</h2><small>${monthLabel(month)} • כל מספר נפתח לפירוט</small></div></div>
+<div class="publicStats">
+ <div class="publicStat" onclick="openDetail('income','${month}')"><small>💰 הכנסות</small><b class="greenTxt">${fmt(c.income)}</b><em>מקורות, סכומים ותאריכים</em></div>
+ <div class="publicStat" onclick="openDetail('expense','${month}')"><small>💳 יציאות מתועדות</small><b class="redTxt">${fmt(c.recorded)}</b><em>קטגוריות ותנועות בפועל</em></div>
+ <div class="publicStat" onclick="openDetail('obligations','${month}')"><small>📅 חיובים שוטפים</small><b>${fmt(c.due)}</b><em>מה אמור לרדת ומתי</em></div>
+ <div class="publicStat" onclick="renderArrears();go('arrears')"><small>⚠️ פיגורים</small><b>${fmt(c.arrearsAdd)}</b><em>הצטברות והשלמות</em></div>
+</div>
+<div class="publicTwo">
+ <div class="publicFeature" onclick="go('debts')"><h3>🎯 חובות פעילים</h3><div class="big redTxt">${fmt(debtNow)}</div><p>שתי הלוואות פעילות. פתח לקרן, תנאים, מועדים והיסטוריה.</p></div>
+ <div class="publicFeature" onclick="go('time')"><h3>⏱ המחיר בזמן</h3><div class="big">${w.mainKnown?w.total+' ש׳':'חסר נתון'}</div><p>שעות עבודה עיקרית ומשלוחים בחודש המתועד.</p></div>
+</div>
+<div class="publicSectionTitle"><div><h2>מגמות</h2><small>הכנסות מול יציאות מתועדות</small></div></div>
+${visualAnalytics(c)}
+<div class="viewerStory"><b>רוצים להבין מספר?</b><div class="muted tiny" style="margin-top:6px">לחיצה פותחת את המקור: תנועה, קטגוריה, חוב, מועד תשלום או יום עבודה.</div></div>`;}
   if(lang!=='he')translateDynamic();
  };
  renderAll();
