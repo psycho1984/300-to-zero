@@ -519,4 +519,48 @@ body.viewerOnly .adminOnly,body.viewerOnly [data-admin-only]{display:none!import
 @media(max-width:700px){.dashboardGrid{display:block}.dashboardPanel{margin-bottom:14px;height:auto!important;min-height:0!important;overflow:hidden}.vchart{height:190px!important;margin-bottom:8px}.vpair{height:130px!important}.section{clear:both}.publicStats{align-items:stretch}.publicStat{height:auto!important}.app{padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}}
 .nav{z-index:100}.modal{z-index:200}
 </style>
-</body></html>
+\n<script id="language-normalizer-v1">
+(function(){
+ const MAP={
+  en:{
+   'המחיר בזמן':'The cost in time','כמה שעות עבודה הושקעו בתקופה שבה עבדת בעבודה הראשית ובמשלוחים.':'How many work hours were invested while working the main job and deliveries.',
+   'עבודה ראשית + משלוחים':'Main job + deliveries','סה״כ ספט׳–נוב׳':'Total Sep–Nov','פירוט':'Details','עבודה ראשית 06:00–17:00':'Main job 06:00–17:00','(לפי לוח העבודה הידוע)':'(based on the known work schedule)','משלוחים':'Deliveries','סה״כ':'Total','פירוט ימי עבודה ›':'Workday details ›',
+   'ימי משלוחים:':'Delivery days:','ביום א׳–ה׳ עם משלוחים:':'Sun–Thu with deliveries:','שעות רצופות משעה 06:00 עד 00:00':'continuous hours from 06:00 to 00:00','שישי/שבת:':'Fri/Sat:','שעות':'hours','שעה':'hour','ש׳':'h',
+   'החישוב משתמש בימי המשלוחים שכבר קיימים. העבודה הראשית מחושבת א׳–ה׳, 06:00–17:00, לפי הכלל שמסרת.':'The calculation uses the delivery days already recorded. The main job is calculated Sun–Thu, 06:00–17:00, using the schedule provided.',
+   'בנק שעות —':'Hours bank —','עבודה ראשית א׳–ה׳ 06:00–17:00. ביום א׳–ה׳ שבו יש משלוחים: ממשיכים ישירות 17:00–00:00 — 18 שעות עבודה רצופות. שישי/שבת: משלוחים 09:00–00:00.':'Main job Sun–Thu 06:00–17:00. On delivery days, work continues 17:00–00:00 — 18 continuous work hours. Fri/Sat deliveries: 09:00–00:00.',
+   'לפי לוח העבודה הידוע · 11 שעות לכל יום א׳–ה׳':'Based on the known schedule · 11 hours per Sun–Thu workday','ימי משלוחים':'Delivery days','שתי העבודות':'Both jobs','אין ימי משלוחים מתועדים':'No recorded delivery days','חזרה':'Back',
+   'ראשי':'Home','מצב':'Status','היסטוריה':'History','חובות':'Debts','הזמן':'Time','פיגורים':'Arrears','סימולציה':'Simulation','סימולציות':'Simulations',
+   'מצב צפייה':'Viewer mode','כניסת מנהל':'Admin login','יציאה ממנהל':'Exit admin','עברית':'Hebrew','אנגלית':'English','רוסית':'Russian',
+   'ספטמבר 2026':'September 2026','אוקטובר 2026':'October 2026','נובמבר 2026':'November 2026','דצמבר 2026':'December 2026','סה״כ ספט׳–נוב׳':'Total Sep–Nov'
+  },
+  ru:{
+   'המחיר בזמן':'Цена во времени','כמה שעות עבודה הושקעו בתקופה שבה עבדת בעבודה הראשית ובמשלוחים.':'Сколько рабочих часов было вложено в период основной работы и доставок.',
+   'עבודה ראשית + משלוחים':'Основная работа + доставки','סה״כ ספט׳–נוב׳':'Итого сент.–нояб.','פירוט':'Подробности','עבודה ראשית 06:00–17:00':'Основная работа 06:00–17:00','(לפי לוח העבודה הידוע)':'(по известному рабочему графику)','משלוחים':'Доставки','סה״כ':'Итого','פירוט ימי עבודה ›':'Подробности по рабочим дням ›',
+   'ימי משלוחים:':'Дней доставок:','ביום א׳–ה׳ עם משלוחים:':'Вс–чт с доставками:','שעות רצופות משעה 06:00 עד 00:00':'часов подряд с 06:00 до 00:00','שישי/שבת:':'Пт/сб:','שעות':'часов','שעה':'час','ש׳':'ч',
+   'החישוב משתמש בימי המשלוחים שכבר קיימים. העבודה הראשית מחושבת א׳–ה׳, 06:00–17:00, לפי הכלל שמסרת.':'Расчёт использует уже записанные дни доставок. Основная работа считается вс–чт, 06:00–17:00, по указанному графику.',
+   'בנק שעות —':'Банк часов —','עבודה ראשית א׳–ה׳ 06:00–17:00. ביום א׳–ה׳ שבו יש משלוחים: ממשיכים ישירות 17:00–00:00 — 18 שעות עבודה רצופות. שישי/שבת: משלוחים 09:00–00:00.':'Основная работа вс–чт 06:00–17:00. В дни доставок работа продолжается 17:00–00:00 — 18 часов подряд. Пт/сб: доставки 09:00–00:00.',
+   'לפי לוח העבודה הידוע · 11 שעות לכל יום א׳–ה׳':'По известному графику · 11 часов за каждый рабочий день вс–чт','ימי משלוחים':'Дни доставок','שתי העבודות':'Обе работы','אין ימי משלוחים מתועדים':'Нет записанных дней доставок','חזרה':'Назад',
+   'ראשי':'Главная','מצב':'Состояние','היסטוריה':'История','חובות':'Долги','הזמן':'Время','פיגורים':'Просрочки','סימולציה':'Симуляция','סימולציות':'Симуляции',
+   'מצב צפייה':'Режим просмотра','כניסת מנהל':'Вход владельца','יציאה ממנהל':'Выйти из режима владельца','עברית':'Иврит','אנגלית':'Английский','רוסית':'Русский',
+   'ספטמבר 2026':'Сентябрь 2026','אוקטובר 2026':'Октябрь 2026','נובמבר 2026':'Ноябрь 2026','דצמבר 2026':'Декабрь 2026'
+  }
+ };
+ const phrases=(lang)=>Object.entries(MAP[lang]||{}).sort((a,b)=>b[0].length-a[0].length);
+ function currentLang(){try{return window.lang||'he'}catch(e){return 'he'}}
+ function normalizeText(root=document.body){
+   const L=currentLang(); if(L==='he') return; const pairs=phrases(L);
+   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n;
+   while(n=walker.nextNode()){
+     if(!n.nodeValue || !/[\\u0590-\\u05FF]/.test(n.nodeValue)) continue;
+     let v=n.nodeValue; for(const [a,b] of pairs) v=v.split(a).join(b); n.nodeValue=v;
+   }
+   document.documentElement.dir=L==='he'?'rtl':'ltr'; document.documentElement.lang=L;
+ }
+ window.normalizeLanguage=normalizeText;
+ const oldRenderAll=window.renderAll; if(typeof oldRenderAll==='function') window.renderAll=function(){oldRenderAll();setTimeout(()=>normalizeText(document.body),0)};
+ const oldGo=window.go; if(typeof oldGo==='function') window.go=function(id){oldGo(id);setTimeout(()=>normalizeText(document.body),0)};
+ const oldOpenDetail=window.openDetail; if(typeof oldOpenDetail==='function') window.openDetail=function(){let r=oldOpenDetail.apply(this,arguments);setTimeout(()=>normalizeText(document.body),0);return r};
+ const oldWork=window.openWorkDays; if(typeof oldWork==='function') window.openWorkDays=function(){let r=oldWork.apply(this,arguments);setTimeout(()=>normalizeText(document.body),0);return r};
+ setTimeout(()=>normalizeText(document.body),0);
+})();
+</script>\n</body></html>
