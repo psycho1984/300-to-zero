@@ -14,72 +14,93 @@
   <meta name="mobile-web-app-capable" content="yes">
   <style>
     *{box-sizing:border-box}
-    html,body{margin:0;overflow-x:hidden;background:radial-gradient(ellipse at 50% -5%,#15498f66,transparent 55%),#06111f;background-attachment:fixed;color:#f7fbff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-    .app{max-width:920px;margin:auto;min-height:100vh;padding:16px 14px calc(105px + env(safe-area-inset-bottom))}
-    .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-    .actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-    .btn{border:1px solid #29435f;background:#0d2138;color:#fff;padding:9px 12px;border-radius:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:13px}
+    html,body{margin:0;padding:0;overflow-x:hidden;background:radial-gradient(ellipse at 50% -5%,#15498f66,transparent 55%),#06111f;background-attachment:fixed;color:#f7fbff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+    .app{max-width:920px;margin:auto;min-height:100vh;padding:10px 12px calc(88px + env(safe-area-inset-bottom))}
+    .top{position:sticky;top:0;z-index:15;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;margin:0 -12px 10px;background:#071526ee;backdrop-filter:blur(10px);border-bottom:1px solid #1e3b5c}
+    .actions{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+    .btn{border:1px solid #29435f;background:#0d2138;color:#fff;padding:7px 10px;border-radius:11px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12px}
     .btn.primary{background:linear-gradient(#ffd25c,#f5b82e);color:#101820;border:0}
     .btn.green{background:linear-gradient(#12b06f,#0a6d49);border:0}
     .btn.red{background:linear-gradient(#c24459,#7f2231);border:0}
-    .badge{padding:6px 10px;border-radius:999px;background:#0e2742;color:#9fc5ff;font-size:12px}
-    .proj{border-radius:24px;padding:20px 16px;border:1px solid #2f6aa8;background:linear-gradient(160deg,#143a68,#08162a)}
-    .pk{direction:ltr;text-align:center;font-size:clamp(32px,11vw,46px);font-weight:900;line-height:1}
+    .badge{padding:5px 10px;border-radius:999px;background:#0e2742;border:1px solid #254d7a;color:#9fc5ff;font-size:12px;font-weight:700}
+    .banner{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:linear-gradient(90deg,#12345e,#0c223e);border:1px solid #2f6aa8;border-radius:14px;padding:9px 12px;margin-bottom:12px}
+    .banner-txt{font-size:12px;color:#dceaff;line-height:1.4}
+    .banner-links{display:flex;gap:6px;flex-wrap:wrap}
+    .proj{border-radius:22px;padding:18px 14px;border:1px solid #2f6aa8;background:linear-gradient(160deg,#143a68,#08162a)}
+    .pk{direction:ltr;text-align:center;font-size:clamp(30px,10vw,44px);font-weight:900;line-height:1}
     .pk b{color:#f5b82e;font-style:italic}
-    .pt{direction:ltr;text-align:center;font-size:11px;letter-spacing:2px;color:#cfe0f5;margin:8px 0 14px}
-    .story{background:#091c34b3;border:1px solid #234975;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.55;color:#dceaff;margin-bottom:14px}
-    .pbar{height:15px;border-radius:10px;background:#0a1a2e;overflow:hidden;border:1px solid #2a4a70}
-    .pbar i{display:block;height:100%;background:linear-gradient(90deg,#f5b82e,#ffd76a)}
-    .pnum{margin:8px 0 12px;text-align:center;color:#cfe0f5}
-    .pnum b{font-size:26px;color:#f5b82e}
-    .stats,.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .pt{direction:ltr;text-align:center;font-size:11px;letter-spacing:2px;color:#cfe0f5;margin:6px 0 12px}
+    .story{background:#091c34b3;border:1px solid #234975;border-radius:14px;padding:11px 13px;font-size:13.5px;line-height:1.55;color:#dceaff;margin-bottom:12px}
+    .pbar{height:16px;border-radius:10px;background:#0a1a2e;overflow:hidden;border:1px solid #2a4a70;display:flex}
+    .pbar i{display:block;height:100%}
+    .pbar .seg-paid{background:linear-gradient(90deg,#12b06f,#45d39a)}
+    .pbar .seg-bal{background:linear-gradient(90deg,#f5b82e,#d99a1e)}
+    .pbar .seg-loans{background:#4f83cc}
+    .pbar .seg-arr{background:#c24459}
+    .pbar-legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:11px;color:#b8cee8;margin:7px 0 4px}
+    .pbar-legend span{display:inline-flex;align-items:center;gap:4px}
+    .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+    .pnum{margin:6px 0 12px;text-align:center;color:#cfe0f5;font-size:13px}
+    .pnum b{font-size:22px;color:#f5b82e}
+    .stats,.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
     @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
-    .chip,.card{background:linear-gradient(160deg,#10294a,#0b1c33);border:1px solid #254d7a;border-radius:16px;padding:14px}
+    .chip,.card{background:linear-gradient(160deg,#10294a,#0b1c33);border:1px solid #254d7a;border-radius:15px;padding:12px}
     .chip{cursor:pointer}
-    .chip span,.card h3{display:block;margin:0 0 6px;color:#9db2c8;font-size:12px}
-    .chip b,.num{font-size:clamp(19px,5.5vw,26px);font-weight:850;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-    .cta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-    .cta-row>*{flex:1 1 140px;justify-content:center;padding:13px 10px;font-size:15px}
-    .section{margin-top:18px}
-    .section h2{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
-    .section h2::before{content:'';width:5px;height:17px;border-radius:3px;background:#f5b82e}
-    .list{display:grid;gap:8px}
-    .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:#0a1b2e;border:1px solid #19344f;border-radius:13px}
+    .chip span,.card h3{display:block;margin:0 0 5px;color:#9db2c8;font-size:12px}
+    .chip b,.num{font-size:clamp(18px,5vw,24px);font-weight:850;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .cta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .cta-row>*{flex:1 1 130px;justify-content:center;padding:12px 10px;font-size:14px}
+    .section{margin-top:14px}
+    .section h2{font-size:16px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+    .section h2::before{content:'';width:4px;height:16px;border-radius:3px;background:#f5b82e}
+    .list{display:grid;gap:7px}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;background:#0a1b2e;border:1px solid #19344f;border-radius:12px;font-size:14px}
     .click{cursor:pointer}
     .click:hover{border-color:#f5b82e}
-    .notice{background:#2a220e;border:1px solid #66531f;border-inline-start:4px solid #f5b82e;color:#ffe099;padding:11px 13px;border-radius:13px;font-size:12px;line-height:1.5;margin-top:10px}
+    .notice{background:#2a220e;border:1px solid #66531f;border-inline-start:4px solid #f5b82e;color:#ffe099;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.5;margin-top:10px}
     .muted{color:#91a7be}.tiny{font-size:12px}
-    .greenTxt{color:#45d39a}.redTxt{color:#ff7889}
+    .greenTxt{color:#45d39a}.redTxt{color:#ff7889}.goldTxt{color:#f5b82e}
     .page{display:none}.page.active{display:block}
-    .nav{position:fixed;bottom:0;left:0;right:0;padding-bottom:env(safe-area-inset-bottom);background:#07182af2;backdrop-filter:blur(12px);border-top:1px solid #24405c;z-index:10}
-    .navin{max-width:920px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
-    .nav button{background:none;border:0;color:#92a6bd;padding:9px 2px;font-size:11px;cursor:pointer;border-radius:12px}
+    .nav{position:fixed;bottom:0;left:0;right:0;padding-bottom:env(safe-area-inset-bottom);background:#07182af2;backdrop-filter:blur(12px);border-top:1px solid #24405c;z-index:20}
+    .navin{max-width:920px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:4px 6px}
+    .nav button{background:none;border:0;color:#92a6bd;padding:7px 2px;font-size:11px;cursor:pointer;border-radius:11px}
     .nav button.active{color:#f5b82e;background:#14335a}
-    .nav span{display:block;font-size:18px;margin-bottom:2px}
-    .modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:16px}
+    .nav span{display:block;font-size:17px;margin-bottom:2px}
+    .modal{display:none;position:fixed;inset:0;background:#000c;z-index:30;align-items:center;justify-content:center;padding:14px}
     .modal.show{display:flex}
-    .dialog{width:min(440px,100%);max-height:90vh;overflow:auto;background:#0b1e33;border:1px solid #294967;border-radius:20px;padding:18px}
-    .dialog input,.dialog select,select.filter{width:100%;padding:11px;margin:6px 0 12px;border-radius:11px;border:1px solid #36516c;background:#071525;color:#fff;font-size:15px}
+    .dialog{width:min(460px,100%);max-height:88vh;overflow:auto;background:#0b1e33;border:1px solid #294967;border-radius:18px;padding:16px}
+    .dialog input,.dialog select,select.filter{width:100%;padding:10px;margin:6px 0 10px;border-radius:10px;border:1px solid #36516c;background:#071525;color:#fff;font-size:14px}
     .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
     .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .empty{padding:20px;text-align:center;color:#91a7be}
+    .empty{padding:18px;text-align:center;color:#91a7be}
+    .chart24{display:flex;height:26px;border-radius:10px;overflow:hidden;border:1px solid #2a4a70;margin:10px 0}
+    .chart24 div{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+    .c-main{background:#2d6eb5}
+    .c-del{background:#d98a1c}
+    .c-sleep{background:#3e4f66}
+    .c-fam{background:#109665}
+    .c-son{background:#6f52c9}
+    .c-rel{background:#b8426b}
+    .drill-sub{font-size:12px;color:#9fc5ff;margin-top:4px}
   </style>
 </head>
 <body>
 <div class="app" id="app">
   <div class="top">
-    <div style="display:flex;align-items:center;gap:8px">
-      <svg width="38" height="38" viewBox="0 0 46 46" aria-label="300K to ZERO">
-        <rect x="1" y="1" width="44" height="44" rx="13" fill="#0e2a4a" stroke="#f5b82e"/>
-        <text x="23" y="28" text-anchor="middle" fill="#ffd76a" font-size="13" font-weight="900">0</text>
-      </svg>
-      <span class="badge" id="modeBadge">👁️ מצב ציבורי</span>
-    </div>
+    <span class="badge" id="modeBadge">👁️ מצב ציבורי</span>
     <div class="actions">
       <button class="btn" id="langBtn">🌐 HE</button>
       <button class="btn" id="famBtn">👨‍👩‍👧 משפחה</button>
       <button class="btn" id="adminBtn">🔐 מנהל</button>
       <button class="btn" id="logoutBtn" style="display:none">יציאה</button>
+    </div>
+  </div>
+
+  <div class="banner" id="topBanner">
+    <div class="banner-txt">המסע השקוף מ־300K לכיוון איפוס — החזר חלקי, עבודה כפולה ודוח יומי פתוח.</div>
+    <div class="banner-links">
+      <a class="btn primary" href="https://my.israelgives.org/en/fundme/RebuildTogether" target="_blank" rel="noopener">❤️ תרומה</a>
+      <a class="btn" href="https://www.tiktok.com/@300k.to.zero" target="_blank" rel="noopener">🎵 טיקטוק</a>
     </div>
   </div>
 
@@ -125,6 +146,16 @@
   </div>
 </div>
 
+<div class="modal" id="drillModal">
+  <div class="dialog">
+    <h2 id="drillTitle">פירוט</h2>
+    <div id="drillBody" class="list"></div>
+    <div style="margin-top:12px">
+      <button class="btn primary" style="width:100%" onclick="$('#drillModal').classList.remove('show')">סגור</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const LINKS = {
   donate: 'https://my.israelgives.org/en/fundme/RebuildTogether',
@@ -141,25 +172,41 @@ const BASE = {
     '2026-12': { salary: 0, deliveryTotal: 0, fuelTotal: 0, cigs: 0, food: 1360, fun: 0, other: 0, days: 0, eve: 0, wk: 0 }
   },
   mainLoan: { original: 300000, paid: 40000, balance: 260000, pay: 10000, dueDay: 10 },
+  extraLoans: 60000,
   commitments: [
-    { id: 'c1', name: 'התחייבות א׳', monthly: 2000 },
-    { id: 'c2', name: 'התחייבות ב׳', monthly: 2500 },
-    { id: 'c3', name: 'התחייבות ג׳', monthly: 5000 },
-    { id: 'c4', name: 'התחייבות ד׳', monthly: 3000 },
-    { id: 'c5', name: 'התחייבות ה׳', monthly: 2500 }
+    { id: 'c1', adminName: 'מזונות', publicName: 'התחייבות קבועה א׳ (10 לחודש)', monthly: 2000 },
+    { id: 'c2', adminName: 'שכירות', publicName: 'התחייבות קבועה ב׳ (10 לחודש)', monthly: 2500 },
+    { id: 'c3', adminName: 'הוצאה לפועל / הסדר', publicName: 'התחייבות קבועה ג׳ (10 לחודש)', monthly: 5000 },
+    { id: 'c4', adminName: 'רכב ואחזקה', publicName: 'התחייבות קבועה ד׳ (10 לחודש)', monthly: 3000 },
+    { id: 'c5', adminName: 'תמיכה משפחתית (אח)', publicName: 'התחייבות קבועה ה׳ (10 לחודש)', monthly: 2500 }
   ]
 };
 
 const I18N = {
-  he: { brand: 'מצב ציבורי', family: 'מצב משפחה', admin: 'מצב מנהל', story: 'שתי עבודות, ימים ארוכים, מטרה אחת: לצאת מ־₪300,000 לאפס בשקיפות מלאה. הפרטים האישיים והיומן היומי מוסתרים לשמירה על פרטיות.', donate: '❤️ לתרומה', tiktok: '🎵 לטיקטוק', share: '🔗 שיתוף', totalDebt: 'יתרת 300K', loans: 'קרן הלוואות', hours: 'שעות עבודה (ספט׳–נוב׳)', arrears: 'פיגורים (ברוטו)' },
-  en: { brand: 'Public view', family: 'Family view', admin: 'Admin view', story: 'Two jobs, long days, one goal: go from ₪300,000 to ZERO with transparency. Personal details and daily logs remain hidden for privacy.', donate: '❤️ Donate', tiktok: '🎵 TikTok', share: '🔗 Share', totalDebt: '300K balance', loans: 'Loan principal', hours: 'Work hours (Sep–Nov)', arrears: 'Arrears (gross)' },
-  ru: { brand: 'Публичный вид', family: 'Семейный вид', admin: 'Режим владельца', story: 'Две работы, долгие дни, одна цель: выйти из ₪300 000 в ноль. Личные детали и дневник скрыты ради конфиденциальности.', donate: '❤️ Помочь', tiktok: '🎵 TikTok', share: '🔗 Поделиться', totalDebt: 'Остаток 300K', loans: 'Долг по займам', hours: 'Часы (сен–ноя)', arrears: 'Долги (брутто)' }
+  he: {
+    brand: 'מצב ציבורי', family: 'מצב משפחה', admin: 'מצב מנהל',
+    story: 'שתי עבודות, ימים ארוכים, מטרה אחת. אני לא מבקש שיסגרו לי את כל החובות בבת אחת — אני ריאלי ומבקש עזרה להחזר חלקי והקלה כדי לשמור על איזון.',
+    donate: '❤️ לתרומה', tiktok: '🎵 לטיקטוק', share: '🔗 שיתוף',
+    totalDebt: 'יתרת 300K', loans: 'הלוואות נוספות', hours: 'שעות עבודה (ספט׳–נוב׳)', arrears: 'פיגורים (מצטבר)'
+  },
+  en: {
+    brand: 'Public view', family: 'Family view', admin: 'Admin view',
+    story: 'Two jobs, long days, one goal. I am not asking to clear everything at once — I am realistic and asking for partial relief to stay balanced.',
+    donate: '❤️ Donate', tiktok: '🎵 TikTok', share: '🔗 Share',
+    totalDebt: '300K balance', loans: 'Additional loans', hours: 'Work hours (Sep–Nov)', arrears: 'Arrears (total)'
+  },
+  ru: {
+    brand: 'Публичный вид', family: 'Семейный вид', admin: 'Режим владельца',
+    story: 'Две работы, долгие дни, одна цель. Я не прошу закрыть всё сразу — я реалист и прошу о частичной помощи для баланса.',
+    donate: '❤️ Помочь', tiktok: '🎵 TikTok', share: '🔗 Поделиться',
+    totalDebt: 'Остаток 300K', loans: 'Доп. займы', hours: 'Часы (сен–ноя)', arrears: 'Просрочки (итого)'
+  }
 };
 
 let lang = 'he', role = 'public', authMode = 'admin';
 let tokenAdmin = sessionStorage.getItem('aviAdminTok') || '';
 let tokenFamily = localStorage.getItem('aviFamTok') || '';
-let selectedMonth = '2026-12', filterType = 'all', entryType = 'הכנסה', PRIV = null;
+let selectedMonth = '2026-11', filterType = 'all', entryType = 'הכנסה', PRIV = null;
 
 const $ = s => document.querySelector(s);
 const fmt = n => '₪' + Math.round(+n || 0).toLocaleString('he-IL');
@@ -169,30 +216,60 @@ function readJSON(k, fb) { try { return JSON.parse(localStorage.getItem(k) || JS
 const entries = () => readJSON('aviTestEntries', []);
 const paidMap = () => readJSON('aviPaid', {});
 const allocs = () => readJSON('aviArrearsAllocations', []);
-const overlayName = name => role === 'public' ? 'סעיף מרוכז' : ((PRIV && PRIV.names && PRIV.names[lang] && PRIV.names[lang][name]) || name);
+const commitmentLabel = c => role === 'public' ? c.publicName : ((PRIV && PRIV.names && PRIV.names[lang] && PRIV.names[lang][c.adminName]) || c.adminName);
 const totalHoursSepNov = () => sum(['2026-09', '2026-10', '2026-11'].map(k => { const m = BASE.months[k]; return m.days * 11 + m.eve * 7 + m.wk * 15; }));
 const grossArrears = () => sum(BASE.commitments.map(c => c.monthly * 4));
+const monthlyCommitmentsTotal = () => sum(BASE.commitments.map(c => c.monthly));
+
+function dynamicBarStats() {
+  const paid = BASE.mainLoan.paid;
+  const bal300 = BASE.mainLoan.balance;
+  const extra = BASE.extraLoans;
+  const arr = grossArrears();
+  const totalBurden = paid + bal300 + extra + arr;
+  return {
+    paid, bal300, extra, arr, totalBurden,
+    pPaid: Math.max(2, Math.round((paid / totalBurden) * 100)),
+    pBal: Math.round((bal300 / totalBurden) * 100),
+    pLoans: Math.round((extra / totalBurden) * 100),
+    pArr: Math.round((arr / totalBurden) * 100),
+    realPct: Math.round((paid / (bal300 + extra + arr)) * 100)
+  };
+}
 
 function monthSummary(k) {
   const b = BASE.months[k] || { salary: 0, deliveryTotal: 0, fuelTotal: 0, cigs: 0, food: 0, fun: 0, other: 0 };
   const pm = (role !== 'public' && PRIV && PRIV.months && PRIV.months[k]) || {};
   const addInc = sum(entries().filter(x => x.date && x.date.startsWith(k) && x.type === 'הכנסה').map(x => x.amount));
-  const addExp = sum(entries().filter(x => x.date && x.date.startsWith(k) && x.type === 'הוצאה').map(x => x.amount));
-  const income = b.salary + b.deliveryTotal + addInc;
-  const recorded = b.fuelTotal + (pm.cigs ?? b.cigs) + (pm.food ?? b.food) + (pm.fun ?? b.fun) + b.other + addExp;
-  const obligations = BASE.mainLoan.pay + 3000 + 6000;
-  return { salary: b.salary, income, recorded, obligations, net: income - recorded - obligations };
+  const addExp = sum(entries().filter(x => x.date && x.date.startsWith(k) && x.type === 'הוצאה' && x.cat !== 'דלק').map(x => x.amount));
+  const addFuel = sum(entries().filter(x => x.date && x.date.startsWith(k) && x.type === 'הוצאה' && x.cat === 'דלק').map(x => x.amount));
+  const fuelTotal = b.fuelTotal + addFuel;
+  const deliveryNet = Math.max(0, b.deliveryTotal - fuelTotal);
+  const incomeNet = b.salary + deliveryNet + addInc;
+  const recorded = (pm.cigs ?? b.cigs) + (pm.food ?? b.food) + (pm.fun ?? b.fun) + b.other + addExp;
+  const obligations = monthlyCommitmentsTotal();
+  return {
+    salary: b.salary,
+    deliveryGross: b.deliveryTotal,
+    fuelTotal,
+    deliveryNet,
+    addInc,
+    income: incomeNet,
+    recorded,
+    obligations,
+    net: incomeNet - recorded - obligations
+  };
 }
 
 function publicBundle() {
   const l = BASE.mainLoan;
-  return JSON.stringify({ paid: l.paid, original: l.original, balance: l.balance, loans: 60000, hours: totalHoursSepNov(), arrears: grossArrears() });
+  return JSON.stringify({ paid: l.paid, original: l.original, balance: l.balance, loans: BASE.extraLoans, hours: totalHoursSepNov(), arrears: grossArrears() });
 }
 
 function familySummaryBundle() {
   const months = {};
-  Object.keys(BASE.months).forEach(k => { const s = monthSummary(k); months[k] = { salary: s.salary, income: s.income, recorded: s.recorded, obligations: s.obligations, net: s.net }; });
-  return JSON.stringify({ months, loans: 60000, mainLoanBalance: BASE.mainLoan.balance, arrearsTotal: grossArrears(), commitments: BASE.commitments.map(c => ({ name: overlayName(c.name), monthly: c.monthly })) });
+  Object.keys(BASE.months).forEach(k => { months[k] = monthSummary(k); });
+  return JSON.stringify({ months, loans: BASE.extraLoans, mainLoanBalance: BASE.mainLoan.balance, arrearsTotal: grossArrears(), commitments: BASE.commitments.map(c => ({ name: commitmentLabel(c), monthly: c.monthly })) });
 }
 
 async function pushState() {
@@ -228,7 +305,7 @@ function go(id) {
 
 function renderNav(cur = 'home') {
   const items = role === 'admin'
-    ? [['home','🏠','ראשי'],['daily','➕','יומי'],['familyView','📊','סיכום'],['debts','🎯','חובות'],['more','⚙️','עוד']]
+    ? [['daily','➕','הזנה'],['home','🏠','ראשי'],['familyView','📊','סיכום'],['debts','🎯','חובות'],['more','⚙️','עוד']]
     : role === 'family'
       ? [['home','🏠','ראשי'],['familyView','📊','סיכום'],['debts','🎯','חובות'],['arrears','⚠️','פיגורים'],['time','⏱️','זמן']]
       : [['home','🏠','ראשי'],['debts','🎯','יעד'],['time','⏱️','זמן']];
@@ -236,48 +313,234 @@ function renderNav(cur = 'home') {
   $('#navBar').innerHTML = items.map(([id, ic, lb]) => `<button class="${id===cur?'active':''}" onclick="go('${id}')"><span>${ic}</span><b>${lb}</b></button>`).join('');
 }
 
+function dynamicBarHTML() {
+  const d = dynamicBarStats();
+  return `
+    <div class="pbar">
+      <i class="seg-paid" style="width:${d.pPaid}%"></i>
+      <i class="seg-bal" style="width:${d.pBal}%"></i>
+      <i class="seg-loans" style="width:${d.pLoans}%"></i>
+      <i class="seg-arr" style="width:${d.pArr}%"></i>
+    </div>
+    <div class="pbar-legend">
+      <span><span class="dot" style="background:#45d39a"></span>שולם ${fmt(d.paid)}</span>
+      <span><span class="dot" style="background:#f5b82e"></span>יתרת 300K ${fmt(d.bal300)}</span>
+      <span><span class="dot" style="background:#4f83cc"></span>הלוואות ${fmt(d.extra)}</span>
+      <span><span class="dot" style="background:#c24459"></span>פיגורים ${fmt(d.arr)}</span>
+    </div>
+    <div class="pnum">
+      שולם <b>${fmt(d.paid)}</b> מתוך נטל כולל של ${fmt(d.totalBurden)} (איזון יחסי: ~${d.realPct}%)
+    </div>`;
+}
+
 function renderHome() {
-  const t = I18N[lang], pub = readJSON('aviPubCache', null), l = BASE.mainLoan;
-  const paid = pub ? pub.paid : l.paid, orig = pub ? pub.original : l.original, bal = pub ? pub.balance : l.balance;
-  const pct = Math.max(2, Math.round((paid / orig) * 100)), hrs = pub ? pub.hours : totalHoursSepNov(), arr = pub ? pub.arrears : grossArrears();
-  $('#home').innerHTML = `<div class="proj"><div class="pk">300K<span>→</span><b>ZERO</b></div><div class="pt">TWO JOBS · LONG DAYS · ONE GOAL</div><div class="story">${t.story}</div><div class="pbar"><i style="width:${pct}%"></i></div><div class="pnum"><b>${fmt(paid)}</b> / ${fmt(orig)} · ${pct}%</div><div class="stats"><div class="chip" onclick="go('debts')"><span>${t.totalDebt}</span><b>${fmt(bal)}</b></div><div class="chip" onclick="go('debts')"><span>${t.loans}</span><b>${fmt(60000)}</b></div><div class="chip" onclick="go('time')"><span>${t.hours}</span><b>${hrs.toLocaleString('en-US')}</b></div><div class="chip" onclick="${role==='public'?'void(0)':'go(\'arrears\')'}"><span>${t.arrears}</span><b>${role==='public'?'מוסתר':fmt(arr)}</b></div></div><div class="cta-row"><a class="btn primary" href="${LINKS.donate}" target="_blank" rel="noopener">${t.donate}</a><a class="btn" href="${LINKS.tiktok}" target="_blank" rel="noopener">${t.tiktok}</a><button class="btn" onclick="shareLink()">${t.share}</button></div></div>${role !== 'public' ? `<div class="section"><h2>קיצור לסיכום החודשי</h2><div class="row click" onclick="go('familyView')"><span>פתיחת תצוגת סיכום וסינון</span><b>›</b></div></div>` : ''}`;
+  const t = I18N[lang], pub = readJSON('aviPubCache', null);
+  const hrs = pub ? pub.hours : totalHoursSepNov();
+  const arr = pub ? pub.arrears : grossArrears();
+  $('#home').innerHTML = `
+    <div class="proj">
+      <div class="pk">300K<span>→</span><b>ZERO</b></div>
+      <div class="pt">TWO JOBS · LONG DAYS · PARTIAL RELIEF</div>
+      <div class="story">${t.story}</div>
+      ${dynamicBarHTML()}
+      <div class="stats">
+        <div class="chip" onclick="go('debts')"><span>${t.totalDebt}</span><b>${fmt(BASE.mainLoan.balance)}</b></div>
+        <div class="chip" onclick="go('debts')"><span>${t.loans}</span><b>${fmt(BASE.extraLoans)}</b></div>
+        <div class="chip" onclick="go('time')"><span>${t.hours}</span><b>${hrs.toLocaleString('en-US')}</b></div>
+        <div class="chip" onclick="${role==='public'?"go('debts')":"go('arrears')"}"><span>${t.arrears}</span><b class="redTxt">${fmt(arr)}</b></div>
+      </div>
+      <div class="cta-row">
+        <a class="btn primary" href="${LINKS.donate}" target="_blank" rel="noopener">${t.donate}</a>
+        <a class="btn" href="${LINKS.tiktok}" target="_blank" rel="noopener">${t.tiktok}</a>
+        <button class="btn" onclick="shareLink()">${t.share}</button>
+      </div>
+    </div>
+    <div class="notice">הסרגל הדינמי מתאזן אוטומטית: כשנוסף פיגור הנטל עולה, וכשמשולם חלק מהלוואה הוא מתאזן — כדי לשקף מצב ריאלי ואמיתי של עבודה קשה במצב סטטי.</div>`;
+}
+
+function openDrill(kind) {
+  if (role !== 'admin') return;
+  const s = monthSummary(selectedMonth);
+  let title = 'פירוט';
+  let items = [];
+  if (kind === 'income') {
+    title = `פירוט הכנסות (${selectedMonth})`;
+    items = [
+      ['משכורת חודשית', fmt(s.salary)],
+      ['משלוחים (ברוטו)', fmt(s.deliveryGross)],
+      ['קיזוז דלק', '-' + fmt(s.fuelTotal)],
+      ['משלוחים (נטו)', fmt(s.deliveryNet)],
+      ['הכנסות נוספות מהיומן', fmt(s.addInc)],
+      ['סה״כ הכנסה נטו', fmt(s.income)]
+    ];
+  } else if (kind === 'expense') {
+    title = `פירוט הוצאות מתועדות (${selectedMonth})`;
+    const ex = entries().filter(x => x.date && x.date.startsWith(selectedMonth) && x.type === 'הוצאה');
+    items = ex.length ? ex.map(x => [`${x.date} · ${x.cat}${x.desc ? ' (' + x.desc + ')' : ''}`, fmt(x.amount)]) : [['סה״כ שוטף/אחר', fmt(s.recorded)]];
+  } else if (kind === 'obligations') {
+    title = 'פירוט התחייבויות חודשיות (10 לחודש)';
+    items = BASE.commitments.map(c => [commitmentLabel(c), fmt(c.monthly)]);
+  }
+  $('#drillTitle').textContent = title;
+  $('#drillBody').innerHTML = items.map(([k, v]) => `<div class="row"><span>${k}</span><b>${v}</b></div>`).join('');
+  $('#drillModal').classList.add('show');
 }
 
 function renderFamilyView() {
   if (role === 'public') return;
-  const cached = readJSON('aviFamCache', null);
-  const s = cached && cached.months && cached.months[selectedMonth] ? cached.months[selectedMonth] : monthSummary(selectedMonth);
+  const s = monthSummary(selectedMonth);
   const monthOpts = Object.keys(BASE.months).map(k => `<option value="${k}" ${k===selectedMonth?'selected':''}>${k}</option>`).join('');
+  const clickable = role === 'admin' ? 'click' : '';
   const rows = [];
-  if (filterType === 'all' || filterType === 'income') { rows.push(['משכורת חודשית', s.salary]); rows.push(['סך הכנסות חודשי', s.income]); }
-  if (filterType === 'all' || filterType === 'expense') rows.push(['סך הוצאות מתועדות', s.recorded]);
-  if (filterType === 'all' || filterType === 'obligations') rows.push(['התחייבויות / חיובים', s.obligations]);
-  $('#familyView').innerHTML = `<div class="card"><h3>תצוגת סיכום (ללא משלוחים יומיים)</h3><div class="filters"><select class="filter" onchange="selectedMonth=this.value;renderFamilyView()">${monthOpts}</select><select class="filter" onchange="filterType=this.value;renderFamilyView()"><option value="all" ${filterType==='all'?'selected':''}>הכל</option><option value="income" ${filterType==='income'?'selected':''}>הכנסות</option><option value="expense" ${filterType==='expense'?'selected':''}>הוצאות</option><option value="obligations" ${filterType==='obligations'?'selected':''}>התחייבויות</option></select></div><div class="list">${rows.map(([k, v]) => `<div class="row"><span>${k}</span><b>${fmt(v)}</b></div>`).join('')}<div class="row"><span>תוצאה חודשית משוערת</span><b class="${s.net>=0?'greenTxt':'redTxt'}">${fmt(s.net)}</b></div></div></div>`;
+  if (filterType === 'all' || filterType === 'income') {
+    rows.push(['הכנסות נטו (משכורת + משלוחים אחרי דלק)', s.income, 'income']);
+  }
+  if (filterType === 'all' || filterType === 'expense') {
+    rows.push(['הוצאות מתועדות (ללא דלק שכבר קוזז)', s.recorded, 'expense']);
+  }
+  if (filterType === 'all' || filterType === 'obligations') {
+    rows.push(['התחייבויות קבועות (10 לחודש)', s.obligations, 'obligations']);
+  }
+  $('#familyView').innerHTML = `
+    <div class="card">
+      <h3>סיכום חודשי נקי (ללא כפילויות)${role==='admin' ? ' — לחץ על שורה לפירוט עומק' : ''}</h3>
+      <div class="filters">
+        <select class="filter" onchange="selectedMonth=this.value;renderFamilyView()">${monthOpts}</select>
+        <select class="filter" onchange="filterType=this.value;renderFamilyView()">
+          <option value="all" ${filterType==='all'?'selected':''}>הכל</option>
+          <option value="income" ${filterType==='income'?'selected':''}>הכנסות</option>
+          <option value="expense" ${filterType==='expense'?'selected':''}>הוצאות</option>
+          <option value="obligations" ${filterType==='obligations'?'selected':''}>התחייבויות</option>
+        </select>
+      </div>
+      <div class="list">
+        ${rows.map(([k, v, kind]) => `
+          <div class="row ${clickable}" onclick="${role==='admin' ? `openDrill('${kind}')` : ''}">
+            <span>${k}${role==='admin' ? '<div class="drill-sub">לחץ לפירוט מלא ›</div>' : ''}</span>
+            <b>${fmt(v)}</b>
+          </div>`).join('')}
+        <div class="row">
+          <span>תוצאה חודשית נטו משוערת</span>
+          <b class="${s.net>=0?'greenTxt':'redTxt'}">${fmt(s.net)}</b>
+        </div>
+      </div>
+    </div>`;
 }
 
 function renderDebts() {
-  const showNames = role !== 'public';
-  $('#debts').innerHTML = `<div class="card section"><h3>הלוואת 300K</h3><div class="num">${fmt(BASE.mainLoan.balance)}</div><div class="muted tiny">שולם: ${fmt(BASE.mainLoan.paid)} מתוך ${fmt(BASE.mainLoan.original)}</div></div><div class="section"><h2>התחייבויות</h2><div class="list">${BASE.commitments.map(c => `<div class="row"><span>${showNames ? overlayName(c.name) : 'התחייבות מוגנת'}</span><b>${showNames ? fmt(c.monthly) + ' / חודש' : 'מוסתר'}</b></div>`).join('')}</div></div>`;
+  if (role === 'family') {
+    $('#debts').innerHTML = `
+      <div class="card section">
+        <h3>הלוואות בלבד (מופרד מהתחייבויות ופיגורים)</h3>
+        <div class="list">
+          <div class="row"><span>הלוואה ראשית (300K)</span><b>${fmt(BASE.mainLoan.balance)}</b></div>
+          <div class="row"><span>שולם מתוך 300K</span><b class="greenTxt">${fmt(BASE.mainLoan.paid)}</b></div>
+          <div class="row"><span>הלוואות נוספות</span><b>${fmt(BASE.extraLoans)}</b></div>
+        </div>
+      </div>`;
+    return;
+  }
+  $('#debts').innerHTML = `
+    <div class="card section">
+      <h3>תמונת יעד דינמית (300K + הלוואות + פיגורים)</h3>
+      ${dynamicBarHTML()}
+    </div>
+    <div class="section">
+      <h2>התחייבויות חודשיות (10 לחודש)</h2>
+      <div class="list">
+        ${BASE.commitments.map(c => `<div class="row"><span>${commitmentLabel(c)}</span><b>${fmt(c.monthly)} / חודש</b></div>`).join('')}
+      </div>
+    </div>
+    <div class="section">
+      <h2>מדד פיגורים מצטבר</h2>
+      <div class="row"><span>סה״כ פיגורים (עולה כשלא משולם)</span><b class="redTxt">${fmt(grossArrears())}</b></div>
+    </div>`;
 }
 
 function renderArrears() {
   if (role === 'public') return;
-  $('#arrears').innerHTML = `<div class="card section"><h3>פיגורים והשלמות (ללא תאריך תחילת פיגור)</h3><div class="num">${fmt(grossArrears())}</div><div class="list" style="margin-top:10px">${BASE.commitments.map(c => `<div class="row"><span>${overlayName(c.name)}</span><b>${fmt(c.monthly * 4)}</b></div>`).join('')}</div><div class="notice">התצוגה מציגה סכום מצטבר כללי בלבד, ללא חשיפת תאריך פתיחת הפיגור.</div></div>`;
+  $('#arrears').innerHTML = `
+    <div class="card section">
+      <h3>פיגורים והתחייבויות בלבד (מופרד מהלוואות)</h3>
+      <div class="num redTxt">${fmt(grossArrears())}</div>
+      <div class="list" style="margin-top:10px">
+        ${BASE.commitments.map(c => `<div class="row"><span>${commitmentLabel(c)}</span><b>${fmt(c.monthly * 4)}</b></div>`).join('')}
+      </div>
+      <div class="notice">כאן מוצגים רק סעיפי ההתחייבויות והפיגורים שנוצרו בהן, בלי לערבב את יתרות ההלוואות.</div>
+    </div>`;
 }
 
 function renderTime() {
-  $('#time').innerHTML = `<div class="card section"><h3>המחיר בזמן (ספטמבר–נובמבר)</h3><div class="num">${totalHoursSepNov().toLocaleString('en-US')} שעות</div><div class="muted tiny">עבודה ראשית + משלוחים (ללא פירוט יומי בציבורי)</div></div>`;
+  if (role === 'family') {
+    $('#time').innerHTML = `
+      <div class="card section">
+        <h3>המחיר בזמן — חלוקת 24 שעות (תצוגת משפחה)</h3>
+        <div class="chart24">
+          <div class="c-main" style="width:45%">11ש׳</div>
+          <div class="c-del" style="width:17%">4ש׳</div>
+          <div class="c-sleep" style="width:21%">5ש׳</div>
+          <div class="c-son" style="width:8%">2ש׳</div>
+          <div class="c-fam" style="width:5%">1ש׳</div>
+          <div class="c-rel" style="width:4%">1ש׳</div>
+        </div>
+        <div class="list">
+          <div class="row"><span>עבודה ראשית (06:00–17:00)</span><b>11 שעות</b></div>
+          <div class="row"><span>משלוחים בערב</span><b>4 שעות</b></div>
+          <div class="row"><span>שינה ומנוחה</span><b>5 שעות</b></div>
+          <div class="row"><span>זמן עם הבן</span><b>2 שעות</b></div>
+          <div class="row"><span>משפחה ומערכת יחסים</span><b>2 שעות</b></div>
+        </div>
+      </div>`;
+    return;
+  }
+  $('#time').innerHTML = `
+    <div class="card section">
+      <h3>המחיר בזמן — לאן נעלמות 24 השעות</h3>
+      <div class="story" style="margin-top:8px">כמעט כל היממה נשרפת בין שתי עבודות כדי לעמוד בהחזרים ובפיגורים. זו הסיבה שהמאמץ נמשך חודשים והיעד הוא הקלה חלקית שתאפשר לנשום.</div>
+      <div class="chart24">
+        <div class="c-main" style="width:46%">06:00–17:00</div>
+        <div class="c-del" style="width:29%">17:00–00:00</div>
+        <div class="c-sleep" style="width:25%">מנוחה</div>
+      </div>
+      <div class="list">
+        <div class="row"><span>עבודה ראשית (06:00–17:00)</span><b>11 שעות</b></div>
+        <div class="row"><span>משלוחים (17:00–00:00)</span><b>7 שעות</b></div>
+        <div class="row"><span>זמן שנשאר ביממה</span><b>6 שעות</b></div>
+        <div class="row"><span>מצטבר ספטמבר–נובמבר</span><b>${totalHoursSepNov().toLocaleString('en-US')} שעות</b></div>
+      </div>
+    </div>`;
 }
 
 function renderDaily() {
   if (role !== 'admin') return;
   const list = entries().slice().reverse();
-  $('#daily').innerHTML = `<div class="quick"><button class="btn green" onclick="openEntry('הכנסה')">➕ הכנסה</button><button class="btn red" onclick="openEntry('הוצאה')">➖ הוצאה</button></div><div class="section"><h2>תנועות אחרונות</h2><div class="list">${list.map((x, idx) => `<div class="row"><span>${x.date} · ${x.cat} ${x.desc?'('+x.desc+')':''}</span><span><b class="${x.type==='הכנסה'?'greenTxt':'redTxt'}">${fmt(x.amount)}</b> <button class="btn" onclick="delEntry(${list.length-1-idx})">🗑</button></span></div>`).join('') || '<div class="empty">אין תנועות</div>'}</div></div>`;
+  $('#daily').innerHTML = `
+    <div class="card section">
+      <h3>הזנה מהירה (מצב מנהל)</h3>
+      <div class="quick">
+        <button class="btn green" onclick="openEntry('הכנסה')">➕ הכנסה</button>
+        <button class="btn red" onclick="openEntry('הוצאה')">➖ הוצאה / דלק</button>
+      </div>
+    </div>
+    <div class="section">
+      <h2>תנועות אחרונות</h2>
+      <div class="list">
+        ${list.map((x, idx) => `<div class="row"><span>${x.date} · ${x.cat} ${x.desc?'('+x.desc+')':''}</span><span><b class="${x.type==='הכנסה'?'greenTxt':'redTxt'}">${fmt(x.amount)}</b> <button class="btn" onclick="delEntry(${list.length-1-idx})">🗑</button></span></div>`).join('') || '<div class="empty">אין תנועות</div>'}
+      </div>
+    </div>`;
 }
 
 function renderMore() {
   if (role !== 'admin') return;
-  $('#more').innerHTML = `<div class="card section"><h3>ניהול, גיבוי וסנכרון</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="pushState().then(()=>alert('סונכרן ל-Sheets'))">☁️ סנכרן עכשיו</button><button class="btn" onclick="exportBackup()">💾 ייצוא גיבוי</button><label class="btn">📥 ייבוא פרטיות <input type="file" accept=".json" hidden onchange="importOverlay(this)"></label></div></div>`;
+  $('#more').innerHTML = `
+    <div class="card section">
+      <h3>ניהול, גיבוי וסנכרון</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" onclick="pushState().then(()=>alert('סונכרן ל-Sheets'))">☁️ סנכרן עכשיו</button>
+        <button class="btn" onclick="exportBackup()">💾 ייצוא גיבוי</button>
+        <label class="btn">📥 ייבוא פרטיות <input type="file" accept=".json" hidden onchange="importOverlay(this)"></label>
+      </div>
+    </div>`;
 }
 
 function openEntry(type) {
@@ -352,7 +615,7 @@ function renderAll() {
   $('#modeBadge').textContent = role === 'admin' ? '🔐 ' + t.admin : role === 'family' ? '👨‍👩‍👧 ' + t.family : '👁️ ' + t.brand;
   $('#logoutBtn').style.display = role !== 'public' ? 'inline-flex' : 'none';
   renderHome(); renderFamilyView(); renderDebts(); renderArrears(); renderTime(); renderDaily(); renderMore();
-  renderNav((document.querySelector('.page.active') || {}).id || 'home');
+  renderNav((document.querySelector('.page.active') || {}).id || (role === 'admin' ? 'daily' : 'home'));
 }
 
 PRIV = readJSON('aviPriv', null);
