@@ -23,25 +23,30 @@
     .btn.green{background:linear-gradient(#12b06f,#0a6d49);border:0}
     .btn.red{background:linear-gradient(#c24459,#7f2231);border:0}
     .badge{padding:5px 10px;border-radius:999px;background:#0e2742;border:1px solid #254d7a;color:#9fc5ff;font-size:12px;font-weight:700}
-    .banner{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:linear-gradient(90deg,#12345e,#0c223e);border:1px solid #2f6aa8;border-radius:14px;padding:9px 12px;margin-bottom:12px}
-    .banner-txt{font-size:12px;color:#dceaff;line-height:1.4}
-    .banner-links{display:flex;gap:6px;flex-wrap:wrap}
+    .img-banner{position:relative;display:block;border-radius:18px;overflow:hidden;border:1px solid #2f6aa8;margin-bottom:12px;background:#0b1c33;box-shadow:0 8px 24px #0006}
+    .img-banner img{display:block;width:100%;height:auto;max-height:240px;object-fit:cover}
+    .img-banner-tag{position:absolute;bottom:10px;inset-inline-start:10px;background:#071526e0;color:#ffd76a;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #f5b82e88}
+    .banner{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(13,33,56,0.75);border:1px solid #234975;border-radius:12px;padding:6px 10px;margin-bottom:10px;font-size:12px;color:#cfe0f5}
+    .banner-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .pill-tag{padding:3px 8px;border-radius:999px;background:#14335a;color:#ffd76a;font-weight:700;font-size:11px}
     .proj{border-radius:22px;padding:18px 14px;border:1px solid #2f6aa8;background:linear-gradient(160deg,#143a68,#08162a)}
     .pk{direction:ltr;text-align:center;font-size:clamp(30px,10vw,44px);font-weight:900;line-height:1}
     .pk b{color:#f5b82e;font-style:italic}
     .pt{direction:ltr;text-align:center;font-size:11px;letter-spacing:2px;color:#cfe0f5;margin:6px 0 12px}
     .story{background:#091c34b3;border:1px solid #234975;border-radius:14px;padding:11px 13px;font-size:13.5px;line-height:1.55;color:#dceaff;margin-bottom:12px}
-    .pbar{height:16px;border-radius:10px;background:#0a1a2e;overflow:hidden;border:1px solid #2a4a70;display:flex}
-    .pbar i{display:block;height:100%}
-    .pbar .seg-paid{background:linear-gradient(90deg,#12b06f,#45d39a)}
-    .pbar .seg-bal{background:linear-gradient(90deg,#f5b82e,#d99a1e)}
-    .pbar .seg-loans{background:#4f83cc}
-    .pbar .seg-arr{background:#c24459}
-    .pbar-legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:11px;color:#b8cee8;margin:7px 0 4px}
-    .pbar-legend span{display:inline-flex;align-items:center;gap:4px}
-    .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-    .pnum{margin:6px 0 12px;text-align:center;color:#cfe0f5;font-size:13px}
-    .pnum b{font-size:22px;color:#f5b82e}
+    .burden-box{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:center;background:#091c34b3;border:1px solid #234975;border-radius:16px;padding:12px;margin-bottom:10px}
+    @media(max-width:460px){.burden-box{grid-template-columns:1fr;justify-items:center}}
+    .donut-wrap{position:relative;width:112px;height:112px;display:grid;place-items:center}
+    .donut-center{position:relative;text-align:center;line-height:1.15}
+    .donut-center b{display:block;font-size:18px;color:#45d39a}
+    .donut-center span{font-size:10px;color:#b8cee8}
+    .leg-grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    .leg-item{background:#0a1b2e;border:1px solid #1c3b5e;border-radius:11px;padding:7px 9px}
+    .leg-item span{display:flex;align-items:center;gap:5px;font-size:11px;color:#a9c1dc}
+    .leg-item b{display:block;margin-top:3px;font-size:13px;font-variant-numeric:tabular-nums}
+    .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 auto}
+    .pnum{margin:4px 0 10px;text-align:center;color:#cfe0f5;font-size:12.5px}
+    .pnum b{font-size:20px;color:#f5b82e}
     .stats,.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
     @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
     .chip,.card{background:linear-gradient(160deg,#10294a,#0b1c33);border:1px solid #254d7a;border-radius:15px;padding:12px}
@@ -73,14 +78,12 @@
     .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
     .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .empty{padding:18px;text-align:center;color:#91a7be}
-    .chart24{display:flex;height:26px;border-radius:10px;overflow:hidden;border:1px solid #2a4a70;margin:10px 0}
-    .chart24 div{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
-    .c-main{background:#2d6eb5}
-    .c-del{background:#d98a1c}
-    .c-sleep{background:#3e4f66}
-    .c-fam{background:#109665}
-    .c-son{background:#6f52c9}
-    .c-rel{background:#b8426b}
+    .time-ring-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;background:#091c34b3;border:1px solid #234975;border-radius:16px;padding:12px;margin:10px 0}
+    .time-ring{position:relative;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;padding:14px}
+    .time-ring-inner{width:100%;height:100%;border-radius:50%;background:#091c34;display:grid;place-items:center;text-align:center}
+    .time-ring-inner b{display:block;font-size:20px;color:#f5b82e}
+    .time-ring-inner span{font-size:11px;color:#b8cee8}
+    .tradeoff-note{background:#231b0b;border:1px solid #66531f;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#ffe099;line-height:1.5;margin-top:8px}
     .drill-sub{font-size:12px;color:#9fc5ff;margin-top:4px}
   </style>
 </head>
@@ -96,13 +99,7 @@
     </div>
   </div>
 
-  <div class="banner" id="topBanner">
-    <div class="banner-txt">המסע השקוף מ־300K לכיוון איפוס — החזר חלקי, עבודה כפולה ודוח יומי פתוח.</div>
-    <div class="banner-links">
-      <a class="btn primary" href="https://my.israelgives.org/en/fundme/RebuildTogether" target="_blank" rel="noopener">❤️ תרומה</a>
-      <a class="btn" href="https://www.tiktok.com/@300k.to.zero" target="_blank" rel="noopener">🎵 טיקטוק</a>
-    </div>
-  </div>
+
 
   <section id="home" class="page active"></section>
   <section id="daily" class="page"></section>
@@ -315,21 +312,26 @@ function renderNav(cur = 'home') {
 
 function dynamicBarHTML() {
   const d = dynamicBarStats();
+  const a1 = d.pPaid;
+  const a2 = a1 + d.pBal;
+  const a3 = a2 + d.pLoans;
+  const grad = `conic-gradient(#45d39a 0% ${a1}%, #f5b82e ${a1}% ${a2}%, #4f83cc ${a2}% ${a3}%, #c24459 ${a3}% 100%)`;
   return `
-    <div class="pbar">
-      <i class="seg-paid" style="width:${d.pPaid}%"></i>
-      <i class="seg-bal" style="width:${d.pBal}%"></i>
-      <i class="seg-loans" style="width:${d.pLoans}%"></i>
-      <i class="seg-arr" style="width:${d.pArr}%"></i>
-    </div>
-    <div class="pbar-legend">
-      <span><span class="dot" style="background:#45d39a"></span>שולם ${fmt(d.paid)}</span>
-      <span><span class="dot" style="background:#f5b82e"></span>יתרת 300K ${fmt(d.bal300)}</span>
-      <span><span class="dot" style="background:#4f83cc"></span>הלוואות ${fmt(d.extra)}</span>
-      <span><span class="dot" style="background:#c24459"></span>פיגורים ${fmt(d.arr)}</span>
+    <div class="burden-box">
+      <div class="donut-wrap" style="background:${grad};border-radius:50%;padding:12px">
+        <div style="width:100%;height:100%;border-radius:50%;background:#091c34;display:grid;place-items:center">
+          <div class="donut-center"><b>${d.realPct}%</b><span>איזון יחסי</span></div>
+        </div>
+      </div>
+      <div class="leg-grid">
+        <div class="leg-item"><span><i class="dot" style="background:#45d39a"></i>שולם</span><b class="greenTxt">${fmt(d.paid)}</b></div>
+        <div class="leg-item"><span><i class="dot" style="background:#f5b82e"></i>יתרת 300K</span><b class="goldTxt">${fmt(d.bal300)}</b></div>
+        <div class="leg-item"><span><i class="dot" style="background:#4f83cc"></i>הלוואות</span><b>${fmt(d.extra)}</b></div>
+        <div class="leg-item"><span><i class="dot" style="background:#c24459"></i>פיגורים</span><b class="redTxt">${fmt(d.arr)}</b></div>
+      </div>
     </div>
     <div class="pnum">
-      שולם <b>${fmt(d.paid)}</b> מתוך נטל כולל של ${fmt(d.totalBurden)} (איזון יחסי: ~${d.realPct}%)
+      שולם <b>${fmt(d.paid)}</b> מתוך נטל כולל של ${fmt(d.totalBurden)}
     </div>`;
 }
 
@@ -338,6 +340,10 @@ function renderHome() {
   const hrs = pub ? pub.hours : totalHoursSepNov();
   const arr = pub ? pub.arrears : grossArrears();
   $('#home').innerHTML = `
+    <a class="img-banner" href="${LINKS.donate}" target="_blank" rel="noopener" aria-label="מעבר לדף התרומה">
+      <img src="./donate-banner.jpg" alt="300K to ZERO - Support my journey">
+      <span class="img-banner-tag">❤️ לתרומה ישירה</span>
+    </a>
     <div class="proj">
       <div class="pk">300K<span>→</span><b>ZERO</b></div>
       <div class="pt">TWO JOBS · LONG DAYS · PARTIAL RELIEF</div>
@@ -374,12 +380,22 @@ function openDrill(kind) {
       ['סה״כ הכנסה נטו', fmt(s.income)]
     ];
   } else if (kind === 'expense') {
-    title = `פירוט הוצאות מתועדות (${selectedMonth})`;
+    title = `פירוט הוצאות והלוואות (${selectedMonth})`;
     const ex = entries().filter(x => x.date && x.date.startsWith(selectedMonth) && x.type === 'הוצאה');
-    items = ex.length ? ex.map(x => [`${x.date} · ${x.cat}${x.desc ? ' (' + x.desc + ')' : ''}`, fmt(x.amount)]) : [['סה״כ שוטף/אחר', fmt(s.recorded)]];
+    items = [
+      ['הלוואה ראשית 300K (10 לחודש)', fmt(s.loans.mainPay)],
+      [`הלוואת 30K — ${s.loans.tuesdays} ימי שלישי × ₪1,500 (ריבית בלבד)`, fmt(s.loans.weeklyPay)],
+      ['הלוואת 30K — 10 לחודש (ריבית בלבד)', fmt(s.loans.monthly10thPay)],
+      ['הוצאות מחיה מתועדות (ללא דלק)', fmt(s.livingExpenses)],
+      ...ex.map(x => [`${x.date} · ${x.cat}${x.desc ? ' (' + x.desc + ')' : ''}`, fmt(x.amount)]),
+      ['סה״כ הוצאות והחזרים ששולמו', fmt(s.recorded)]
+    ];
   } else if (kind === 'obligations') {
-    title = 'פירוט התחייבויות חודשיות (10 לחודש)';
-    items = BASE.commitments.map(c => [commitmentLabel(c), fmt(c.monthly)]);
+    title = 'התחייבויות שלא משולמות (= פיגורים)';
+    items = [
+      ...BASE.commitments.map(c => [commitmentLabel(c), fmt(c.monthly)]),
+      ['סה״כ נצבר לפיגורים החודש', fmt(s.unpaidCommitments)]
+    ];
   }
   $('#drillTitle').textContent = title;
   $('#drillBody').innerHTML = items.map(([k, v]) => `<div class="row"><span>${k}</span><b>${v}</b></div>`).join('');
@@ -396,10 +412,10 @@ function renderFamilyView() {
     rows.push(['הכנסות נטו (משכורת + משלוחים אחרי דלק)', s.income, 'income']);
   }
   if (filterType === 'all' || filterType === 'expense') {
-    rows.push(['הוצאות מתועדות (ללא דלק שכבר קוזז)', s.recorded, 'expense']);
+    rows.push([`הוצאות + החזרי הלוואות (${s.loans.tuesdays} שלישי · ריבית 30K לא מקטינה קרן)`, s.recorded, 'expense']);
   }
   if (filterType === 'all' || filterType === 'obligations') {
-    rows.push(['התחייבויות קבועות (10 לחודש)', s.obligations, 'obligations']);
+    rows.push(['התחייבויות (= פיגורים, לא משולם)', s.unpaidCommitments, 'obligations']);
   }
   $('#familyView').innerHTML = `
     <div class="card">
@@ -420,7 +436,11 @@ function renderFamilyView() {
             <b>${fmt(v)}</b>
           </div>`).join('')}
         <div class="row">
-          <span>תוצאה חודשית נטו משוערת</span>
+          <span>תזרים מזומנים לאחר הלוואות (לפני פיגורים)</span>
+          <b class="${s.cashFlowAfterPaid>=0?'greenTxt':'redTxt'}">${fmt(s.cashFlowAfterPaid)}</b>
+        </div>
+        <div class="row">
+          <span>תוצאה חודשית נטו (כולל צבירת פיגורים)</span>
           <b class="${s.net>=0?'greenTxt':'redTxt'}">${fmt(s.net)}</b>
         </div>
       </div>
@@ -433,9 +453,10 @@ function renderDebts() {
       <div class="card section">
         <h3>הלוואות בלבד (מופרד מהתחייבויות ופיגורים)</h3>
         <div class="list">
-          <div class="row"><span>הלוואה ראשית (300K)</span><b>${fmt(BASE.mainLoan.balance)}</b></div>
-          <div class="row"><span>שולם מתוך 300K</span><b class="greenTxt">${fmt(BASE.mainLoan.paid)}</b></div>
-          <div class="row"><span>הלוואות נוספות</span><b>${fmt(BASE.extraLoans)}</b></div>
+          <div class="row"><span>הלוואה ראשית (300K) — יתרה</span><b>${fmt(BASE.loans.main300.balance)}</b></div>
+          <div class="row"><span>שולם מתוך 300K</span><b class="greenTxt">${fmt(BASE.loans.main300.paid)}</b></div>
+          <div class="row"><span>הלוואת 30K (ימי שלישי ₪1,500 — ריבית בלבד, קרן לא יורדת)</span><b>${fmt(BASE.loans.loan30Weekly.principal)}</b></div>
+          <div class="row"><span>הלוואת 30K (10 לחודש ₪3,000 — ריבית בלבד, קרן לא יורדת)</span><b>${fmt(BASE.loans.loan30Monthly.principal)}</b></div>
         </div>
       </div>`;
     return;
@@ -464,7 +485,7 @@ function renderArrears() {
       <h3>פיגורים והתחייבויות בלבד (מופרד מהלוואות)</h3>
       <div class="num redTxt">${fmt(grossArrears())}</div>
       <div class="list" style="margin-top:10px">
-        ${BASE.commitments.map(c => `<div class="row"><span>${commitmentLabel(c)}</span><b>${fmt(c.monthly * 4)}</b></div>`).join('')}
+        ${BASE.commitments.map(c => `<div class="row"><span>${commitmentLabel(c)} (לא משולם — פיגור)</span><b>${fmt(c.monthly * Object.keys(BASE.months).length)}</b></div>`).join('')}
       </div>
       <div class="notice">כאן מוצגים רק סעיפי ההתחייבויות והפיגורים שנוצרו בהן, בלי לערבב את יתרות ההלוואות.</div>
     </div>`;
@@ -472,40 +493,47 @@ function renderArrears() {
 
 function renderTime() {
   if (role === 'family') {
+    const ring = 'conic-gradient(#2d6eb5 0% 45.8%, #d98a1c 45.8% 75%, #45d39a 75% 100%)';
     $('#time').innerHTML = `
       <div class="card section">
-        <h3>המחיר בזמן — חלוקת 24 שעות (תצוגת משפחה)</h3>
-        <div class="chart24">
-          <div class="c-main" style="width:45%">11ש׳</div>
-          <div class="c-del" style="width:17%">4ש׳</div>
-          <div class="c-sleep" style="width:21%">5ש׳</div>
-          <div class="c-son" style="width:8%">2ש׳</div>
-          <div class="c-fam" style="width:5%">1ש׳</div>
-          <div class="c-rel" style="width:4%">1ש׳</div>
+        <h3>המחיר בזמן — 24 שעות (תצוגת משפחה)</h3>
+        <div class="time-ring-wrap">
+          <div class="time-ring" style="background:${ring}">
+            <div class="time-ring-inner"><div><b>6ש׳</b><span>נותרו ביממה</span></div></div>
+          </div>
+          <div style="flex:1 1 180px">
+            <div class="row" style="margin-bottom:6px"><span><i class="dot" style="background:#2d6eb5"></i> עבודה ראשית (06:00–17:00)</span><b>11ש׳</b></div>
+            <div class="row" style="margin-bottom:6px"><span><i class="dot" style="background:#d98a1c"></i> משלוחים (17:00–00:00)</span><b>7ש׳</b></div>
+            <div class="row"><span><i class="dot" style="background:#45d39a"></i> סה״כ פנוי / ויתור</span><b>6ש׳</b></div>
+          </div>
         </div>
-        <div class="list">
-          <div class="row"><span>עבודה ראשית (06:00–17:00)</span><b>11 שעות</b></div>
-          <div class="row"><span>משלוחים בערב</span><b>4 שעות</b></div>
-          <div class="row"><span>שינה ומנוחה</span><b>5 שעות</b></div>
-          <div class="row"><span>זמן עם הבן</span><b>2 שעות</b></div>
-          <div class="row"><span>משפחה ומערכת יחסים</span><b>2 שעות</b></div>
+        <div class="tradeoff-note">
+          אין «תוספת שעות» ליממה: מתוך 6 השעות שנשארו, כל דקה עם הבן או בזוגיות באה ישירות על חשבון השינה (או להפך).
+        </div>
+        <div class="list" style="margin-top:10px">
+          <div class="row"><span>תרחיש א׳: שינה מלאה יחסית</span><b>~6 ש׳ שינה · 0 ש׳ פנאי</b></div>
+          <div class="row"><span>תרחיש ב׳: זמן עם הבן</span><b>פחות שינה באותו היקף</b></div>
+          <div class="row"><span>תרחיש ג׳: זוגיות ומשפחה</span><b>פחות שינה באותו היקף</b></div>
         </div>
       </div>`;
     return;
   }
+  const ring = 'conic-gradient(#2d6eb5 0% 45.8%, #d98a1c 45.8% 75%, #3e4f66 75% 100%)';
   $('#time').innerHTML = `
     <div class="card section">
       <h3>המחיר בזמן — לאן נעלמות 24 השעות</h3>
       <div class="story" style="margin-top:8px">כמעט כל היממה נשרפת בין שתי עבודות כדי לעמוד בהחזרים ובפיגורים. זו הסיבה שהמאמץ נמשך חודשים והיעד הוא הקלה חלקית שתאפשר לנשום.</div>
-      <div class="chart24">
-        <div class="c-main" style="width:46%">06:00–17:00</div>
-        <div class="c-del" style="width:29%">17:00–00:00</div>
-        <div class="c-sleep" style="width:25%">מנוחה</div>
+      <div class="time-ring-wrap">
+        <div class="time-ring" style="background:${ring}">
+          <div class="time-ring-inner"><div><b>18ש׳</b><span>עבודה יומית</span></div></div>
+        </div>
+        <div style="flex:1 1 180px">
+          <div class="row" style="margin-bottom:6px"><span><i class="dot" style="background:#2d6eb5"></i> עבודה ראשית (06:00–17:00)</span><b>11 שעות</b></div>
+          <div class="row" style="margin-bottom:6px"><span><i class="dot" style="background:#d98a1c"></i> משלוחים (17:00–00:00)</span><b>7 שעות</b></div>
+          <div class="row"><span><i class="dot" style="background:#3e4f66"></i> מה שנשאר ביממה</span><b>6 שעות</b></div>
+        </div>
       </div>
       <div class="list">
-        <div class="row"><span>עבודה ראשית (06:00–17:00)</span><b>11 שעות</b></div>
-        <div class="row"><span>משלוחים (17:00–00:00)</span><b>7 שעות</b></div>
-        <div class="row"><span>זמן שנשאר ביממה</span><b>6 שעות</b></div>
         <div class="row"><span>מצטבר ספטמבר–נובמבר</span><b>${totalHoursSepNov().toLocaleString('en-US')} שעות</b></div>
       </div>
     </div>`;
